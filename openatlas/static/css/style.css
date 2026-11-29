@@ -343,10 +343,14 @@ img.schema_image {
   text-overflow: ellipsis;
 }
 
-/* Duplicate name check speech bubble */
-.duplicate-check-bubble {
-  position: fixed;
-  z-index: 1070;
+/* Duplicate name check dropdown */
+.duplicate-check-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2px;
+  z-index: 1055;
   background-color: #fffdf5;
   border: 1px solid #f0ad4e;
   border-radius: 0.375rem;
@@ -355,47 +359,8 @@ img.schema_image {
   font-size: 0.875rem;
 }
 
-.duplicate-check-bubble[hidden] {
+.duplicate-check-box[hidden] {
   display: none !important;
-}
-
-.duplicate-check-bubble--right::before,
-.duplicate-check-bubble--right::after,
-.duplicate-check-bubble--below-end::before,
-.duplicate-check-bubble--below-end::after {
-  content: "";
-  position: absolute;
-  border-style: solid;
-}
-
-.duplicate-check-bubble--right::before {
-  left: -7px;
-  top: var(--duplicate-arrow-top, 16px);
-  transform: translateY(-50%);
-  border-width: 7px 7px 7px 0;
-  border-color: transparent #f0ad4e transparent transparent;
-}
-
-.duplicate-check-bubble--right::after {
-  left: -6px;
-  top: var(--duplicate-arrow-top, 16px);
-  transform: translateY(-50%);
-  border-width: 6px 6px 6px 0;
-  border-color: transparent #fffdf5 transparent transparent;
-}
-
-.duplicate-check-bubble--below-end::before {
-  top: -7px;
-  right: 18px;
-  border-width: 0 7px 7px 7px;
-  border-color: transparent transparent #f0ad4e transparent;
-}
-
-.duplicate-check-bubble--below-end::after {
-  top: -6px;
-  right: 19px;
-  border-width: 0 6px 6px 6px;
-  border-color: transparent transparent #fffdf5 transparent;
 }
 
 .duplicate-check-header {
@@ -408,7 +373,7 @@ img.schema_image {
   font-size: 0.65rem;
 }
 
-.duplicate-check-bubble ul.duplicate-check-list {
+.duplicate-check-box ul.duplicate-check-list {
   max-height: 200px;
   overflow-y: auto;
   margin: 0;
@@ -416,23 +381,24 @@ img.schema_image {
   list-style: none;
 }
 
-.duplicate-check-bubble li.duplicate-check-item {
+.duplicate-check-box li.duplicate-check-item {
   padding: 0.25rem 0.35rem;
   margin: 0;
   border-radius: 0.25rem;
 }
 
-.duplicate-check-bubble li.duplicate-check-item:hover {
+.duplicate-check-box li.duplicate-check-item:hover {
   background-color: rgba(240, 173, 78, 0.15);
 }
 
-.duplicate-check-bubble li.duplicate-check-exact {
+.duplicate-check-box li.duplicate-check-exact {
   background-color: rgba(255, 193, 7, 0.15);
 }
 
-.duplicate-check-bubble li.duplicate-check-footer {
+.duplicate-check-box li.duplicate-check-footer {
   padding-top: 0.35rem;
   margin-top: 0.25rem;
+  margin-bottom: 0;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
