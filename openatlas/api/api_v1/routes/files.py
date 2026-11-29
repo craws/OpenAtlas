@@ -16,7 +16,8 @@ from openatlas.api.api_v1.responses.files import (
 from openatlas.api.api_v1.util.files import (
     check_file_access, get_file_entity, get_file_item, get_file_path,
     get_iiif_redirect_url, get_mime_type, get_public_share_yes_id,
-    get_valid_license_ids, resolve_file_paths, resolve_rights_holders)
+    get_valid_license_ids, resolve_file_paths, resolve_overlay_bounds,
+    resolve_rights_holders)
 from openatlas.api.api_v1.util.pagination import get_pagination
 from openatlas.database.api import get_public_files_api
 from openatlas.display.image_processing import check_iiif_activation
@@ -99,17 +100,22 @@ def display_thumbnail(path: FileIdPath, query: DownloadQuery) -> Response:
 def get_public_files_response(
         endpoint: str,
         query: PublicFilesQuery,
+        *,
         entity_id: int | None = None,
+        overlays_only: bool = False,
         **endpoint_kwargs: Any) -> dict[str, Any]:
     rows, total = get_public_files_api(
         get_valid_license_ids(),
         get_public_share_yes_id(),
-        query.limit,
-        (query.page - 1) * query.limit,
-        entity_id=entity_id)
+        limit=query.limit,
+        offset=(query.page - 1) * query.limit,
+        entity_id=entity_id,
+        overlays_only=overlays_only)
     entities = [Entity(row) for row in rows]
-    resolve_file_paths([entity.id for entity in entities])
-    resolve_rights_holders([entity.id for entity in entities])
+    entity_ids = [entity.id for entity in entities]
+    resolve_file_paths(entity_ids)
+    resolve_rights_holders(entity_ids)
+    resolve_overlay_bounds(entity_ids)
     pagination = get_pagination(
         endpoint,
         total,
@@ -146,3 +152,17 @@ def get_public_files_by_entity(
         query,
         entity_id=path.id,
         id=path.id)
+
+
+@api_v1_files.get(
+    '/overlays',
+    summary="Get files with map overlays",
+    tags=[file_tag],
+    responses=public_files_response)  # type: ignore[arg-type]
+def get_overlay_files(query: PublicFilesQuery) -> dict[str, Any]:
+    """Retrieves a page of publicly shareable, licensed files that have a map
+    overlay."""
+    return get_public_files_response(
+        'api_v1_files.get_overlay_files',
+        query,
+        overlays_only=True)
