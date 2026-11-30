@@ -50,8 +50,8 @@ dependencies = [
     "xmltodict==0.13.0",
     "fiona>=1.10.0",
     "pytest>=9.0.2",
-    "mypy>=1.11",
-    "pylint>=3.0",
+    "mypy>=1.15.0",
+    "pylint>=3.3.4",
 ]
 
 [project.optional-dependencies]
