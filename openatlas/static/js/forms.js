@@ -217,7 +217,7 @@ function attachDuplicateCheck(input) {
 
   container.classList.add('position-relative');
   const box = document.createElement('div');
-  box.className = 'duplicate-check-box';
+  box.className = 'duplicate-check-box bg-white border rounded shadow overflow-hidden';
   box.setAttribute('role', 'status');
   box.setAttribute('aria-live', 'polite');
   box.hidden = true;
