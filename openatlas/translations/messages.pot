@@ -8,14 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-27 17:21+0100\n"
+"POT-Creation-Date: 2026-11-30 14:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.17.0\n"
 
 #: config/model/class_groups.py:6 openatlas/display/util.py:242
 msgid "actor"
@@ -53,7 +53,7 @@ msgstr ""
 
 #: config/model/class_groups.py:55 config/model/classes/event.py:117
 #: config/model/classes/source.py:6 openatlas/api/api_v04/endpoints/iiif.py:262
-#: openatlas/api/api_v1/util/iiif_manifest.py:230 openatlas/display/util.py:240
+#: openatlas/api/api_v1/util/iiif_manifest.py:204 openatlas/display/util.py:240
 #: openatlas/views/annotation.py:47
 msgid "source"
 msgstr ""
@@ -253,7 +253,7 @@ msgid "produced artifact"
 msgstr ""
 
 #: config/model/classes/file.py:24 openatlas/api/api_v04/endpoints/iiif.py:267
-#: openatlas/api/api_v1/util/iiif_manifest.py:236 openatlas/views/token.py:91
+#: openatlas/api/api_v1/util/iiif_manifest.py:210 openatlas/views/token.py:91
 msgid "creator"
 msgstr ""
 
@@ -393,7 +393,7 @@ msgid "Links the creation event of the source"
 msgstr ""
 
 #: config/model/classes/type_.py:29 config/model/classes/type_.py:69
-#: openatlas/views/checks.py:216 openatlas/views/imports.py:135
+#: openatlas/views/checks.py:214 openatlas/views/imports.py:135
 #: openatlas/views/model.py:95
 msgid "entities"
 msgstr ""
@@ -437,7 +437,7 @@ msgid "move entities"
 msgstr ""
 
 #: openatlas/display/display.py:240 openatlas/display/util.py:44
-#: openatlas/views/checks.py:68 openatlas/views/hierarchy.py:91
+#: openatlas/views/checks.py:66 openatlas/views/hierarchy.py:91
 #: openatlas/views/overlay.py:143 openatlas/views/overlay.py:145
 msgid "remove"
 msgstr ""
@@ -470,8 +470,8 @@ msgstr ""
 
 #: openatlas/display/display.py:319 openatlas/templates/sql/execute.html:6
 #: openatlas/templates/util/api_links.html:5
-#: openatlas/templates/util/import_data.html:6 openatlas/views/checks.py:389
-#: openatlas/views/export.py:374 openatlas/views/model.py:328
+#: openatlas/templates/util/import_data.html:6 openatlas/views/checks.py:379
+#: openatlas/views/export.py:194 openatlas/views/model.py:328
 msgid "download"
 msgstr ""
 
@@ -499,8 +499,8 @@ msgid "set unselectable"
 msgstr ""
 
 #: openatlas/display/display.py:364 openatlas/views/admin.py:225
-#: openatlas/views/checks.py:383 openatlas/views/checks.py:401
-#: openatlas/views/export.py:380 openatlas/views/imports.py:187
+#: openatlas/views/checks.py:373 openatlas/views/checks.py:391
+#: openatlas/views/export.py:197 openatlas/views/imports.py:187
 #: openatlas/views/rights_holder.py:57 openatlas/views/user.py:175
 #, python-format
 msgid "delete %(name)s?"
@@ -510,8 +510,8 @@ msgstr ""
 #: openatlas/templates/type/index.html:73
 #: openatlas/templates/type/index.html:75
 #: openatlas/templates/util/translations.html:6 openatlas/views/admin.py:222
-#: openatlas/views/annotation.py:72 openatlas/views/checks.py:391
-#: openatlas/views/checks.py:412 openatlas/views/export.py:54
+#: openatlas/views/annotation.py:72 openatlas/views/checks.py:381
+#: openatlas/views/checks.py:402 openatlas/views/export.py:200
 #: openatlas/views/imports.py:184 openatlas/views/note.py:39
 #: openatlas/views/rights_holder.py:53 openatlas/views/token.py:95
 #: openatlas/views/token.py:97 openatlas/views/tools.py:92
@@ -612,7 +612,7 @@ msgstr ""
 msgid "value"
 msgstr ""
 
-#: openatlas/display/table.py:41 openatlas/views/checks.py:141
+#: openatlas/display/table.py:41 openatlas/views/checks.py:139
 #: openatlas/views/type.py:121 openatlas/views/type.py:159
 msgid "no entries"
 msgstr ""
@@ -723,7 +723,6 @@ msgid "error mail send"
 msgstr ""
 
 #: openatlas/display/util.py:422 openatlas/templates/entity/insert.html:33
-#: openatlas/views/export.py:293
 msgid "directory not writable"
 msgstr ""
 
@@ -1194,13 +1193,13 @@ msgstr ""
 #: openatlas/views/admin.py:149 openatlas/views/admin.py:286
 #: openatlas/views/admin.py:322 openatlas/views/admin.py:324
 #: openatlas/views/admin.py:363 openatlas/views/admin.py:365
-#: openatlas/views/admin.py:434 openatlas/views/checks.py:100
-#: openatlas/views/checks.py:102 openatlas/views/checks.py:145
-#: openatlas/views/checks.py:147 openatlas/views/checks.py:204
-#: openatlas/views/checks.py:206 openatlas/views/checks.py:262
-#: openatlas/views/checks.py:264 openatlas/views/checks.py:360
-#: openatlas/views/checks.py:362 openatlas/views/export.py:155
-#: openatlas/views/export.py:280 openatlas/views/export.py:345
+#: openatlas/views/admin.py:434 openatlas/views/checks.py:98
+#: openatlas/views/checks.py:100 openatlas/views/checks.py:143
+#: openatlas/views/checks.py:145 openatlas/views/checks.py:202
+#: openatlas/views/checks.py:204 openatlas/views/checks.py:260
+#: openatlas/views/checks.py:262 openatlas/views/checks.py:350
+#: openatlas/views/checks.py:352 openatlas/views/export.py:88
+#: openatlas/views/export.py:135 openatlas/views/export.py:167
 #: openatlas/views/file.py:157 openatlas/views/imports.py:150
 #: openatlas/views/imports.py:167 openatlas/views/imports.py:220
 #: openatlas/views/imports.py:242 openatlas/views/imports.py:298
@@ -1279,7 +1278,7 @@ msgstr ""
 msgid "similar names"
 msgstr ""
 
-#: openatlas/templates/admin/data.html:5 openatlas/views/checks.py:265
+#: openatlas/templates/admin/data.html:5 openatlas/views/checks.py:263
 #: openatlas/views/model.py:254
 msgid "orphans"
 msgstr ""
@@ -1317,12 +1316,12 @@ msgstr ""
 #: openatlas/templates/admin/data.html:16
 #: openatlas/templates/admin/data.html:18
 #: openatlas/templates/admin/data.html:19
-#: openatlas/templates/admin/data.html:20 openatlas/views/checks.py:363
-#: openatlas/views/export.py:143 openatlas/views/export.py:267
-#: openatlas/views/export.py:274 openatlas/views/export.py:278
-#: openatlas/views/export.py:281 openatlas/views/export.py:336
-#: openatlas/views/export.py:341 openatlas/views/export.py:343
-#: openatlas/views/export.py:346
+#: openatlas/templates/admin/data.html:20 openatlas/views/checks.py:353
+#: openatlas/views/export.py:76 openatlas/views/export.py:127
+#: openatlas/views/export.py:131 openatlas/views/export.py:133
+#: openatlas/views/export.py:136 openatlas/views/export.py:160
+#: openatlas/views/export.py:164 openatlas/views/export.py:165
+#: openatlas/views/export.py:168
 msgid "export"
 msgstr ""
 
@@ -2035,9 +2034,9 @@ msgstr ""
 msgid "annotations"
 msgstr ""
 
-#: openatlas/views/annotation.py:74 openatlas/views/checks.py:444
-#: openatlas/views/checks.py:449 openatlas/views/checks.py:478
-#: openatlas/views/checks.py:480
+#: openatlas/views/annotation.py:74 openatlas/views/checks.py:434
+#: openatlas/views/checks.py:439 openatlas/views/checks.py:468
+#: openatlas/views/checks.py:470
 msgid "delete annotation"
 msgstr ""
 
@@ -2057,146 +2056,146 @@ msgstr ""
 msgid "changelog"
 msgstr ""
 
-#: openatlas/views/checks.py:40
+#: openatlas/views/checks.py:38
 msgid "invalid CIDOC links"
 msgstr ""
 
-#: openatlas/views/checks.py:46
+#: openatlas/views/checks.py:44
 msgid "link duplicates"
 msgstr ""
 
-#: openatlas/views/checks.py:53
+#: openatlas/views/checks.py:51
 msgid "invalid multiple types"
 msgstr ""
 
-#: openatlas/views/checks.py:57
+#: openatlas/views/checks.py:55
 msgid "circular dependencies"
 msgstr ""
 
-#: openatlas/views/checks.py:90 openatlas/views/checks.py:200
-#: openatlas/views/checks.py:258
+#: openatlas/views/checks.py:88 openatlas/views/checks.py:198
+#: openatlas/views/checks.py:256
 msgid "Congratulations, everything looks fine!"
 msgstr ""
 
-#: openatlas/views/checks.py:95
+#: openatlas/views/checks.py:93
 msgid "delete link duplicates"
 msgstr ""
 
-#: openatlas/views/checks.py:103
+#: openatlas/views/checks.py:101
 msgid "check links"
 msgstr ""
 
-#: openatlas/views/checks.py:110 openatlas/views/link.py:23
+#: openatlas/views/checks.py:108 openatlas/views/link.py:23
 msgid "link removed"
 msgstr ""
 
-#: openatlas/views/checks.py:119
+#: openatlas/views/checks.py:117
 msgid "deleted links"
 msgstr ""
 
-#: openatlas/views/checks.py:131 openatlas/views/index.py:67
+#: openatlas/views/checks.py:129 openatlas/views/index.py:67
 msgid "count"
 msgstr ""
 
-#: openatlas/views/checks.py:148
+#: openatlas/views/checks.py:146
 msgid "check similar names"
 msgstr ""
 
-#: openatlas/views/checks.py:157 openatlas/views/imports.py:43
+#: openatlas/views/checks.py:155 openatlas/views/imports.py:43
 msgid "invalid dates"
 msgstr ""
 
-#: openatlas/views/checks.py:161
+#: openatlas/views/checks.py:159
 msgid "invalid link dates"
 msgstr ""
 
-#: openatlas/views/checks.py:165
+#: openatlas/views/checks.py:163
 msgid "invalid involvement dates"
 msgstr ""
 
-#: openatlas/views/checks.py:171
+#: openatlas/views/checks.py:169
 msgid "invalid preceding dates"
 msgstr ""
 
-#: openatlas/views/checks.py:177
+#: openatlas/views/checks.py:175
 msgid "invalid sub dates"
 msgstr ""
 
-#: openatlas/views/checks.py:207
+#: openatlas/views/checks.py:205
 msgid "check dates"
 msgstr ""
 
-#: openatlas/views/checks.py:222
+#: openatlas/views/checks.py:220
 msgid "types"
 msgstr ""
 
-#: openatlas/views/checks.py:229
+#: openatlas/views/checks.py:227
 msgid "image annotations"
 msgstr ""
 
-#: openatlas/views/checks.py:235
+#: openatlas/views/checks.py:233
 msgid "text annotations"
 msgstr ""
 
-#: openatlas/views/checks.py:241
+#: openatlas/views/checks.py:239
 msgid "subunits"
 msgstr ""
 
-#: openatlas/views/checks.py:306
+#: openatlas/views/checks.py:291
 msgid "no creator"
 msgstr ""
 
-#: openatlas/views/checks.py:310
+#: openatlas/views/checks.py:295
 msgid "no license holder"
 msgstr ""
 
-#: openatlas/views/checks.py:314
+#: openatlas/views/checks.py:299
 msgid "not public"
 msgstr ""
 
-#: openatlas/views/checks.py:318
+#: openatlas/views/checks.py:303
 msgid "no license"
 msgstr ""
 
-#: openatlas/views/checks.py:322
+#: openatlas/views/checks.py:307
 msgid "missing files"
 msgstr ""
 
-#: openatlas/views/checks.py:326
+#: openatlas/views/checks.py:311
 msgid "duplicated files"
 msgstr ""
 
-#: openatlas/views/checks.py:330
+#: openatlas/views/checks.py:315
 msgid "orphaned files"
 msgstr ""
 
-#: openatlas/views/checks.py:334
+#: openatlas/views/checks.py:319
 msgid "orphaned iiif files"
 msgstr ""
 
-#: openatlas/views/checks.py:351
+#: openatlas/views/checks.py:341
 msgid "delete all files without corresponding entities?"
 msgstr ""
 
-#: openatlas/views/checks.py:354
+#: openatlas/views/checks.py:344
 msgid "delete all files"
 msgstr ""
 
-#: openatlas/views/checks.py:365
+#: openatlas/views/checks.py:355
 msgid "check files"
 msgstr ""
 
-#: openatlas/views/checks.py:372
+#: openatlas/views/checks.py:362
 msgid "resized orphaned images were deleted"
 msgstr ""
 
-#: openatlas/views/checks.py:430 openatlas/views/checks.py:435
-#: openatlas/views/checks.py:464 openatlas/views/checks.py:469
+#: openatlas/views/checks.py:420 openatlas/views/checks.py:425
+#: openatlas/views/checks.py:454 openatlas/views/checks.py:459
 msgid "relink entity"
 msgstr ""
 
-#: openatlas/views/checks.py:437 openatlas/views/checks.py:442
-#: openatlas/views/checks.py:471 openatlas/views/checks.py:476
+#: openatlas/views/checks.py:427 openatlas/views/checks.py:432
+#: openatlas/views/checks.py:461 openatlas/views/checks.py:466
 msgid "remove entity"
 msgstr ""
 
@@ -2208,7 +2207,7 @@ msgstr ""
 msgid "exists"
 msgstr ""
 
-#: openatlas/views/entity.py:167 openatlas/views/export.py:118
+#: openatlas/views/entity.py:167 openatlas/views/export.py:51
 #: openatlas/views/file.py:180 openatlas/views/file.py:205
 msgid "error file delete"
 msgstr ""
@@ -2246,59 +2245,31 @@ msgstr ""
 msgid "in subs"
 msgstr ""
 
-#: openatlas/views/export.py:111
+#: openatlas/views/export.py:44
 msgid "file deleted"
 msgstr ""
 
-#: openatlas/views/export.py:128 openatlas/views/export.py:304
-#: openatlas/views/export.py:355
+#: openatlas/views/export.py:61 openatlas/views/export.py:145
+#: openatlas/views/export.py:177
 msgid "data was exported"
 msgstr ""
 
-#: openatlas/views/export.py:131 openatlas/views/export.py:306
-#: openatlas/views/export.py:314 openatlas/views/export.py:358
+#: openatlas/views/export.py:64 openatlas/views/export.py:148
+#: openatlas/views/export.py:180
 msgid "export failed"
 msgstr ""
 
-#: openatlas/views/export.py:148 openatlas/views/export.py:153
-#: openatlas/views/export.py:156
+#: openatlas/views/export.py:81 openatlas/views/export.py:86
+#: openatlas/views/export.py:89
 msgid "export SQL"
 msgstr ""
 
-#: openatlas/views/export.py:151
+#: openatlas/views/export.py:84
 msgid "export database dump"
 msgstr ""
 
-#: openatlas/views/export.py:165
-msgid "ARCHE export is running in the background."
-msgstr ""
-
-#: openatlas/views/export.py:187
-msgid "Last ARCHE export finished:"
-msgstr ""
-
-#: openatlas/views/export.py:193
-msgid "Last ARCHE export failed:"
-msgstr ""
-
-#: openatlas/views/export.py:249
-msgid "not a case study"
-msgstr ""
-
-#: openatlas/views/export.py:253
-msgid "not a license"
-msgstr ""
-
-#: openatlas/views/export.py:263
+#: openatlas/views/export.py:123
 msgid "file checker"
-msgstr ""
-
-#: openatlas/views/export.py:296 openatlas/views/export.py:302
-msgid "ARCHE export is already running"
-msgstr ""
-
-#: openatlas/views/export.py:310
-msgid "ARCHE export started in background"
 msgstr ""
 
 #: openatlas/views/file.py:61
