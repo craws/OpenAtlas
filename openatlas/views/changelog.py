@@ -15,7 +15,9 @@ def index_changelog() -> str:
 
 
 versions = {
-    '9.6.0': ['TBA', {
+    '9.7.0': ['TBA', {
+        'feature': {}}],
+    '9.6.0': ['2026-12-01', {
         'feature': {
             '2156': 'Expanded date options',
             '2885': 'API: Phonetic name search',

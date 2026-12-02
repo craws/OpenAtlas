@@ -160,20 +160,20 @@ for the required classes.
 
 VIAF
 ****
-`VIAF <https://viaf.org/>`_ (Virtual International Authority File) is an international
-service that combines multiple national authority files into a single unified resource.
-It primary links regional identifiers for personal and corporate names to enable
-cross-institutional data retrieval.
+`VIAF <https://viaf.org/>`_ (Virtual International Authority File) is an
+international service that combines multiple national authority files into a
+single unified resource. It primary links regional identifiers for personal
+and corporate names to enable cross-institutional data retrieval.
 
-It is not bound to a specific class by default in OpenAtlas and can be configured
-for the required classes.
+It is not bound to a specific class by default in OpenAtlas and can be
+configured for the required classes.
 
 Getty AAT
 *********
 The `Getty Art & Architecture Thesaurus <https://www.getty.edu/research/tools/vocabularies/aat/>`_
-(AAT) is a structured vocabulary containing terms, concepts, and object types related to art,
-architecture, and material culture. It provides standardized terminology used by heritage
-institutions for classification and indexing.
+(AAT) is a structured vocabulary containing terms, concepts, and object types
+related to art, architecture, and material culture. It provides standardized
+terminology used by heritage institutions for classification and indexing.
 
 In OpenAtlas, Getty AAT is automatically linked to **types**.
 
@@ -185,8 +185,29 @@ terms—such as epochs, periods, and historical events—with dating information
 It provides standardized temporal definitions and relationships to facilitate
 interoperability across archaeological and historical research datasets.
 
-It is not bound to a specific class by default in OpenAtlas and can be configured
-for the required classes.
+It is not bound to a specific class by default in OpenAtlas and can be
+configured for the required classes.
+
+ORCID
+*****
+`ORCID <https://orcid.org/>`_ (Open Researcher and Contributor ID) is a global,
+non-profit registry that provides persistent digital identifiers to uniquely
+distinguish individual researchers and scholars. It connects researchers with
+their professional affiliations, publications, and scholarly activities to
+ensure unambiguous attribution and interoperability across research
+infrastructures.
+
+It is bound to the **person** class by default.
+
+ROR
+***
+`ROR <https://ror.org/>`_ (Research Organization Registry) is a global,
+community-led registry of open persistent identifiers for research
+organizations. It provides standardized metadata to reliably disambiguate
+institutional affiliations and facilitate interoperability across scholarly
+datasets.
+
+It is bound to the **group** class by default.
 
 OpenAtlas
 *********

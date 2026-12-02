@@ -18,7 +18,7 @@ class ORCID(ExternalApi):  # pylint: disable=too-few-public-methods
     def search(term: str) -> list[dict[str, object]]:
         response = requests.get(
             'https://pub.orcid.org/v3.0/expanded-search/',
-            params={'q': term, 'rows': 15},
+            params={'q': term, 'rows': 15}, # type: ignore
             headers={
                 'Accept': 'application/json',
                 **app.config['USER_AGENT']},
