@@ -42,7 +42,7 @@ def get_system_info() -> dict[str, Any]:
     logo_id = g.settings.get('logo_file_id')
     logo_id_clean = int(logo_id) if logo_id else None
     img_enabled = bool(g.settings['image_processing'])
-    iiif_version_raw = g.settings.get('iiif_version')
+    iiif_enabled = bool(g.settings['iiif'])
 
     map_conf = MapConfig(
         zoom_default=int(g.settings['map_zoom_default']),
@@ -55,9 +55,9 @@ def get_system_info() -> dict[str, Any]:
         available_image_sizes=app.config['IMAGE_SIZE'] if img_enabled else {})
 
     iiif_conf = IiifInfo(
-        enabled=bool(g.settings['iiif']),
+        enabled=iiif_enabled,
         url=g.settings.get('iiif_url'),
-        version=str(iiif_version_raw) if iiif_version_raw else None)
+        version='3' if iiif_enabled else None)
 
     response = SystemInfoResponse(
         version=app.config['VERSION'],
@@ -80,11 +80,11 @@ def get_system_info() -> dict[str, Any]:
     tags=[system_tag])
 def get_entity_count(query: EntityCountQuery) -> dict[str, Any]:
     """Retrieves system classes with a count of their instances, optionally
-    filtered by case study."""
+    filtered by one or more case studies."""
     valid_classes = [e.value for e in OpenAtlasClassEnum]
     counts = get_overview_counts_by_case_study(
         classes=valid_classes,
-        case_study_id=query.case_study)
+        case_study_ids=query.case_study or None)
 
     return EntityCountResponse(counts=counts).model_dump(by_alias=True)
 

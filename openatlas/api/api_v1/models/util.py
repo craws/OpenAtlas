@@ -94,6 +94,7 @@ class OpenAtlasClassEnum(str, Enum):
     # ALIAS = 'alias'
     ARTIFACT = 'artifact'
     BIBLIOGRAPHY = 'bibliography'
+    CREATION = 'creation'
     EDITION = 'edition'
     EXTERNAL_REFERENCE = 'external_reference'
     FEATURE = 'feature'
@@ -119,11 +120,6 @@ class ExtensionsType(str, Enum):
     TTL = 'ttl'
     XML = 'xml'
     NTRIPLES = 'nt'
-
-
-class IiifVersion(str, Enum):
-    V2 = "2"
-    V3 = "3"
 
 
 class MatchTypeEnum(str, Enum):

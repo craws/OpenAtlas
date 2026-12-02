@@ -22,8 +22,7 @@ class IiifInfo(BaseSchema):
         description="Base URL of the IIIF Image API server.")
     version: str | None = Field(
         None,
-        description="IIIF Presentation API specification "
-                    "version (e.g. '2' or '3').")
+        description="IIIF Presentation API version, currently 3.")
 
 
 class MapConfig(BaseSchema):
@@ -57,9 +56,9 @@ class SystemInfoResponse(BaseSchema):
 
 
 class EntityCountQuery(BaseSchema):
-    case_study: int | None = Field(
-        None,
-        description="Filter entity counts by a specific case study ID.")
+    case_study: list[int] = Field(
+        default_factory=list,
+        description="Filter entity counts by one or more case study IDs.")
 
 
 class EntityCountResponse(BaseSchema):

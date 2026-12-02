@@ -6,7 +6,7 @@ from rdflib import Namespace
 
 from config.database_versions import DATABASE_VERSIONS
 
-VERSION = '9.6.0'
+VERSION = '9.7.0'
 DATABASE_VERSION = DATABASE_VERSIONS[0]
 DEMO_MODE = False  # If activated some options are disabled, login is prefilled
 DEBUG = False
@@ -37,6 +37,8 @@ EXTERNAL_API = [
     'GND',
     'Kulturpool',
     'OpenAtlas',
+    'ORCID',
+    'ROR',
     'VIAF',
     'Wikidata']
 
