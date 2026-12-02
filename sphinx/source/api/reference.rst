@@ -156,6 +156,9 @@ Digital Assets & Files
    * - ``GET``
      - ``/api/1/files/entity/{id}``
      - Paginated overview of public files linked to a specific entity.
+   * - ``GET``
+     - ``/api/1/files/overlays``
+     - Paginated overview of publicly shareable, licensed files that have a map overlay.
 
 IIIF Presentation API
 ^^^^^^^^^^^^^^^^^^^^^

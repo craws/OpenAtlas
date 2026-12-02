@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-from flask import g, url_for
+from flask import url_for
 from rdflib import Dataset, RDF, URIRef
 
 from openatlas import app
@@ -10,8 +10,7 @@ from openatlas.api.api_v1.formatters.lod import format_lod_entities
 from openatlas.api.api_v1.models.geographic import GeoJsonFeatureCollection
 from openatlas.api.api_v1.responses.iiif import (
     IIIF_CONTENT_TYPE, IIIF_GEOREF_CONTEXT, IIIF_PRESENTATION_CONTEXT)
-from openatlas.api.api_v1.util.iiif_manifest import (
-    get_overlay_corners)
+from openatlas.api.api_v1.util.files import get_overlay_corners
 from openatlas.database import gis as db_gis
 from openatlas.database import overlay as db_overlay
 from openatlas.models.annotation import AnnotationImage
@@ -572,6 +571,39 @@ class ApiV1(ApiTestCase):
         assert rv.get_json()['data'] == []
         assert rv.get_json()['totalItems'] == 0
 
+        rv = c.get(url_for('api_v1_files.get_overlay_files'))
+        assert rv.status_code == HTTPStatus.OK
+        overlay_json = rv.get_json()
+        assert 'data' in overlay_json
+        assert overlay_json['totalItems'] == len(overlay_json['data'])
+        assert overlay_json['first'] is not None
+        assert overlay_json['last'] is not None
+        assert e.logo.id not in [item['id'] for item in overlay_json['data']]
+
+        with app.test_request_context():
+            app.preprocess_request()
+            db_overlay.insert({
+                'image_id': e.logo.id,
+                'bounding_box': (
+                    '[[48.791618, 15.505868], '
+                    '[48.791630, 15.514762], '
+                    '[48.787146, 15.505882]]')})
+
+        rv = c.get(url_for('api_v1_files.get_overlay_files', limit=1, page=1))
+        assert rv.status_code == HTTPStatus.OK
+        page1 = rv.get_json()
+        assert page1['totalItems'] == overlay_json['totalItems'] + 1
+        assert len(page1['data']) == 1
+        assert page1['previous'] is None
+        assert page1['next'] is not None
+
+        rv = c.get(url_for('api_v1_files.get_overlay_files', limit=1, page=2))
+        assert rv.status_code == HTTPStatus.OK
+        page2 = rv.get_json()
+        assert len(page2['data']) == 1
+        assert page2['previous'] is not None
+        assert page2['data'][0]['id'] != page1['data'][0]['id']
+
     def test_iiif(self) -> None:
         c = self.client
         self.upload_logo()
@@ -826,8 +858,7 @@ class ApiV1(ApiTestCase):
 
         with app.test_request_context():
             app.preprocess_request()
-            db_overlay.update(
-                {
+            db_overlay.update({
                     'image_id': e.logo.id,
                     'bounding_box': 'bad-box['})
         rv = c.get(
