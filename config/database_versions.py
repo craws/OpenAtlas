@@ -1,5 +1,6 @@
 # Used for automatic database upgrades and version checks
 DATABASE_VERSIONS = [
+    '9.7.0',
     '9.6.0',
     '9.5.0',
     '9.4.0',

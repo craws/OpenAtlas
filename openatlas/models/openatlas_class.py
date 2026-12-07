@@ -67,7 +67,7 @@ def get_class_count() -> dict[str, int]:
 
 def get_classes() -> None:
     g.class_groups = class_groups
-    classes = {}
+    classes: dict[str, Any] = {}
     for row in db.get_classes():
         model_ = get_model(row['name'])
         relations = {

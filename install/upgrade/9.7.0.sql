@@ -1,3 +1,7 @@
+BEGIN;
+
+-- Raise database version
+UPDATE web.settings SET value = '9.7.0' WHERE name = 'database_version';
 
 -- Merge OpenAtlas classes Place and Object location (#2874)
 
@@ -32,3 +36,5 @@ UPDATE model.gis SET entity_id = (
 
 ---- Delete object_location
 DELETE FROM model.openatlas_class WHERE name = 'object_location';
+
+END;

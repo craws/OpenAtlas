@@ -16,7 +16,8 @@ def index_changelog() -> str:
 
 versions = {
     '9.7.0': ['TBA', {
-        'feature': {}}],
+        'feature': {
+            '2874': 'Merge OpenAtlas classes Place and Object location'}}],
     '9.6.0': ['2026-12-01', {
         'feature': {
             '2156': 'Expanded date options',
