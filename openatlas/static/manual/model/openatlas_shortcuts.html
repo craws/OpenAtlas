@@ -7,7 +7,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenAtlas shortcuts &mdash; OpenAtlas 9.6.0 documentation</title>
+  <title>OpenAtlas shortcuts &mdash; OpenAtlas 9.7.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -16,7 +16,7 @@
   
       <script src="../_static/jquery.js?v=8dae8fb0"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=ee880c3d"></script>
+      <script src="../_static/documentation_options.js?v=fc4e3027"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
@@ -328,6 +328,17 @@ description linked to it via:</p>
 </pre></div>
 </div>
 </section>
+</section>
+<section id="merging-of-place-and-physical-thing-in-the-openatlas-class-place">
+<h2>Merging of Place and Physical Thing in the OpenAtlas class Place<a class="headerlink" href="#merging-of-place-and-physical-thing-in-the-openatlas-class-place" title="Link to this heading"></a></h2>
+<p>In the UI, <strong>Place</strong> (E53) and <strong>Physical Thing</strong> (E18) are always dealt with
+in combination via the property <strong>has former or current location</strong> (P53) when
+adding a Place, Feature or similar.</p>
+<p>To avoid the overhead to map them separately they were merged to the OpenAtlas
+class <strong>Place</strong> at
+the database and application code level in version <strong>9.7.0</strong>, as defined in
+the model config.</p>
+<p>If needed, this shortcut can be resolve via the API.</p>
 </section>
 </section>
 
