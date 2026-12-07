@@ -27,7 +27,7 @@ their specific directories and execute:
     sudo python3 database_upgrade.py
 
 ### 9.5.0 to 9.6.0
-9.6.0.sql is needed but will be taken care of by the database upgrade script.
+9.6.0.sql is needed and will be taken care of by the database upgrade script.
 
 ### 9.4.0 to 9.5.0
 9.5.0.sql is needed but will be taken care of by the database upgrade script.
