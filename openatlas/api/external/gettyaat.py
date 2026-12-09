@@ -37,7 +37,7 @@ class GettyAAT(ExternalApi):  # pylint: disable=too-few-public-methods
             info['broader'] = broader
 
         if equivalent := GettyAAT.get_links(
-                data.get('equivalent')):  # pragma: no cover
+                data.get('equivalent', [])):  # pragma: no cover
             info['equivalent'] = equivalent
 
         if scope_note := GettyAAT.get_scope_note(data.get('subject_of', [])):
