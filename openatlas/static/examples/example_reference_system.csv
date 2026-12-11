@@ -1,0 +1,2 @@
+id,name,description,type_ids,website_url,resolver_url,example_id,api,system_classes
+system_1,Wikipedia,Free online encyclopedia ,13,https://wikipedia.org/,https://en.wikipedia.org/wiki/,Musical_composition,wikidata,person place
