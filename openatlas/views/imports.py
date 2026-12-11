@@ -140,7 +140,7 @@ def import_index() -> str:
             project.description])
     buttons = [manual('admin/import')]
     if is_authorized('manager'):
-        buttons.append(button(_('project'), url_for('import_project_insert')))
+        buttons.append(button(_('project'), url_for('project_insert')))
     return render_template(
         'content.html',
         content=table.display(),
@@ -153,12 +153,12 @@ def import_index() -> str:
 
 @app.route('/import/project/insert', methods=['GET', 'POST'])
 @required_group('manager')
-def import_project_insert() -> str | Response:
+def project_insert() -> str | Response:
     form = ProjectForm()
     if form.validate_on_submit():
         id_ = Project.insert(form.name.data, form.description.data)
         flash(_('project inserted'))
-        return redirect(url_for('import_project_view', id_=id_))
+        return redirect(url_for('project_view', id_=id_))
     return render_template(
         'content.html',
         content=display_form(form, manual_page='admin/import'),
@@ -171,18 +171,16 @@ def import_project_insert() -> str | Response:
 
 @app.route('/import/project/view/<int:id_>')
 @required_group('contributor')
-def import_project_view(id_: int) -> str:
+def project_view(id_: int) -> str:
     project = Project.get_by_id(id_)
     content = ''
     if is_authorized('manager'):
         content = button_bar([
             manual('admin/import'),
-            button(
-                _('edit'),
-                url_for('import_project_update', id_=project.id)),
+            button(_('edit'), url_for('project_update', id_=project.id)),
             button(
                 _('delete'),
-                url_for('import_project_delete', id_=project.id),
+                url_for('project_delete', id_=project.id),
                 onclick="return confirm('" +
                         _('delete %(name)s?',
                           name=project.name.replace("'", "")) +
@@ -224,7 +222,7 @@ def import_project_view(id_: int) -> str:
 
 @app.route('/import/project/update/<int:id_>', methods=['GET', 'POST'])
 @required_group('manager')
-def import_project_update(id_: int) -> str | Response:
+def project_update(id_: int) -> str | Response:
     project = Project.get_by_id(id_)
     form = ProjectForm(obj=project)
     form.project_id = id_
@@ -233,7 +231,7 @@ def import_project_update(id_: int) -> str | Response:
         project.description = form.description.data
         project.update()
         flash(_('project updated'))
-        return redirect(url_for('import_project_view', id_=project.id))
+        return redirect(url_for('project_view', id_=project.id))
     return render_template(
         'content.html',
         content=display_form(form, manual_page='admin/import'),
@@ -247,7 +245,7 @@ def import_project_update(id_: int) -> str | Response:
 
 @app.route('/import/project/delete/<int:id_>')
 @required_group('manager')
-def import_project_delete(id_: int) -> Response:
+def project_delete(id_: int) -> Response:
     Project.delete(id_)
     flash(_('project deleted'))
     return redirect(url_for('import_index'))

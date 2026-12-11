@@ -59,22 +59,22 @@ class ImportTest(ImportTestCase):
                     filename=f'{date_}_export.dump.7z')) as rv:
             assert b'7z' in rv.data
 
-        rv = c.get(url_for('import_project_insert'))
+        rv = c.get(url_for('project_insert'))
         assert b'name *' in rv.data
 
-        rv = c.post(url_for('import_project_insert'), data={'name': 'X-Files'})
+        rv = c.post(url_for('project_insert'), data={'name': 'X-Files'})
         p_id = rv.location.split('/')[-1]
 
-        rv = c.get(url_for('import_project_update', id_=p_id))
+        rv = c.get(url_for('project_update', id_=p_id))
         assert b'name *' in rv.data
 
         rv = c.post(
-            url_for('import_project_update', id_=p_id),
+            url_for('project_update', id_=p_id),
             data={'name': 'X-Files', 'description': 'whoa!'},
             follow_redirects=True)
         assert b'whoa!' in rv.data
 
-        rv = c.post(url_for('import_project_insert'), data={'name': 'X-Files'})
+        rv = c.post(url_for('project_insert'), data={'name': 'X-Files'})
         assert b'The name is already in use' in rv.data
 
         rv = c.get(url_for('import_index'))
@@ -332,11 +332,11 @@ class ImportTest(ImportTestCase):
             assert b'invalid origin value type ids' in rv.data
         (self.test_path / 'example_place_hierarchy.csv').unlink()
 
-        rv = c.get(url_for('import_project_view', id_=p_id))
+        rv = c.get(url_for('project_view', id_=p_id))
         assert b'London' in rv.data
 
         rv = c.get(
-            url_for('import_project_delete', id_=p_id),
+            url_for('project_delete', id_=p_id),
             follow_redirects=True)
         assert b'Project deleted' in rv.data
 
