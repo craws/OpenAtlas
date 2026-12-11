@@ -14,20 +14,19 @@ from werkzeug.utils import redirect, secure_filename
 from werkzeug.wrappers import Response
 from wtforms import (
     BooleanField, FileField, StringField, TextAreaField, validators)
+import validators as validators2
+
 
 from openatlas import app
-from openatlas.api.import_scripts.util import (
-    get_match_types)
 from openatlas.api.api_v04.resources.api_entity import ApiEntity
 from openatlas.api.api_v04.resources.error import EntityDoesNotExistError
+from openatlas.api.import_scripts.util import get_match_types
 from openatlas.display.tab import Tab
 from openatlas.display.table import Table
 from openatlas.display.util import (
     button, button_bar, description, get_backup_file_data, link,
     required_group)
-from openatlas.display.util2 import (
-    is_authorized,
-    manual, uc_first)
+from openatlas.display.util2 import is_authorized, manual, uc_first
 from openatlas.forms.display import display_form
 from openatlas.forms.field import SubmitField
 from openatlas.models.dates import (
@@ -191,9 +190,10 @@ def project_view(id_: int) -> str:
                 ['source'] \
                 + g.class_groups['event']['classes'] \
                 + g.class_groups['actor']['classes'] \
-                + ['place', 'artifact', 'bibliography', 'edition', 'type']:
+                + ['place', 'artifact', 'bibliography', 'edition', 'type',
+                    'reference_system']:
             buttons.append(button(
-                _(class_),
+                g.classes[class_].label,
                 url_for('import_data', project_id=project.id, class_=class_)))
         content += button_bar(buttons)
     content += description(project.description)
@@ -276,36 +276,36 @@ def import_data(project_id: int, class_: str) -> str:
     class_label = g.classes[class_].label
     checks = CheckHandler()
     if form.validate_on_submit():
-        try:
-            checked_data: list[Any] = []
-            table = check_data_for_table_representation(
-                form,
-                class_,
-                checks,
-                checked_data,
-                project)
-        except Exception:
-            flash(_('error at import'), 'error')
-            return render_template(
-                'util/import_data.html',
-                form=form,
-                messages=checks.messages,
-                file_data=file_data,
-                title=_('import'),
-                crumbs=[
-                    [_('admin'), f'{url_for('admin_index')}#tab-data'],
-                    [_('import'), url_for('import_index')],
-                    project,
-                    class_label])
+        #try:
+        checked_data: list[Any] = []
+        table = check_data_for_table_representation(
+            form,
+            class_,
+            checks,
+            checked_data,
+            project)
+        # except Exception:
+        #     flash(_('error at import'), 'error')
+        #     return render_template(
+        #         'util/import_data.html',
+        #         form=form,
+        #         messages=checks.messages,
+        #         file_data=file_data,
+        #         title=_('import'),
+        #         crumbs=[
+        #             [_('admin'), f'{url_for('admin_index')}#tab-data'],
+        #             [_('import'), url_for('import_index')],
+        #             project,
+        #             class_label])
         if not form.preview.data \
                 and checked_data \
                 and (not file_data['backup_too_old'] or app.testing):
-            try:
-                import_data_(project, class_, checked_data)
-                flash(f"{_('import of')}: {len(checked_data)}")
-                imported = True
-            except Exception:  # pragma: no cover
-                flash(_('error transaction'), 'error')
+            #try:
+            import_data_(project, class_, checked_data)
+            flash(f"{_('import of')}: {len(checked_data)}")
+            imported = True
+            #except Exception:  # pragma: no cover
+            #    flash(_('error transaction'), 'error')
     return render_template(
         'util/import_data.html',
         form=form,
@@ -451,6 +451,10 @@ def get_allowed_columns(class_: str) -> dict[str, list[str]]:
         columns.extend(['parent_id', 'openatlas_parent_id'])
     if class_ in ['place', 'type']:
         columns.extend(['openatlas_class'])
+    if class_ == 'reference_system':
+        columns.extend([
+            'website_url', 'resolver_url', 'example_id', 'api',
+            'system_classes'])
     return {
         'allowed': columns,
         'valid': [],
@@ -619,6 +623,25 @@ def check_cell_value(
                 else:
                     value = error_span(value)
                 checks.set_warning('invalid_match_type', id_)
+        case 'website_url' if value:
+            if not validators2.url(value):
+                checks.set_warning('invalid URL', value)
+        case 'resolver_url' if value:
+            if not validators2.url(value):
+                checks.set_warning('invalid URL', value)
+        case 'example_id' if value:
+            pass
+        case 'system_classes' if value:
+            valid_classes = []
+            for class_name in str(value).split():
+                if class_name not in g.classes or 'reference_system' \
+                        not in g.classes[class_name].extra:
+                    checks.set_warning('invalid class', class_name)
+                    continue
+                valid_classes.append(class_name)
+            value = valid_classes
+        case 'api' if value:
+            pass
     return str(value)
 
 

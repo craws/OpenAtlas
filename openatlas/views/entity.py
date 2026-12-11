@@ -195,24 +195,24 @@ def save(
         relation: Optional[str] = None) -> str:
     action = 'update' if entity.id else 'insert'
     url = url_for('index', group=entity.class_.group['name'])
-    try:
-        entity = process_form(entity, form, origin, relation)
-        url = redirect_url_insert(entity, form, origin, relation)
-        flash(_('entity created') if action == 'insert' else _('info update'))
-    except InvalidGeomException:
-        flash(_('Invalid geom entered'), 'error')
-        if action == 'update' and entity.id:
-            url = url_for(
-                'update',
-                id_=entity.id,
-                origin_id=origin.id if origin else None)
-    except Exception:
-        flash(_('error transaction'), 'error')
-        if action == 'update' and entity.id:
-            url = url_for(
-                'update',
-                id_=entity.id,
-                origin_id=origin.id if origin else None)  # pragma: no cover
+    #try:
+    entity = process_form(entity, form, origin, relation)
+    url = redirect_url_insert(entity, form, origin, relation)
+    flash(_('entity created') if action == 'insert' else _('info update'))
+    #except InvalidGeomException:
+    #    flash(_('Invalid geom entered'), 'error')
+    #    if action == 'update' and entity.id:
+    #        url = url_for(
+    #            'update',
+    #            id_=entity.id,
+    #            origin_id=origin.id if origin else None)
+    #except Exception:
+    #    flash(_('error transaction'), 'error')
+    #    if action == 'update' and entity.id:
+    #        url = url_for(
+    #            'update',
+    #            id_=entity.id,
+    #            origin_id=origin.id if origin else None)  # pragma: no cover
     return url
 
 

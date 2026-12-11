@@ -129,12 +129,12 @@ def import_data_(project: Project, class_: str, data: list[Any]) -> None:
                 'name': row['name'],
                 'openatlas_class_name': class_,
                 'description': description,
-                'begin_from': row.get('begin_from', None),
-                'begin_to': row.get('begin_to', None),
-                'begin_comment': row.get('begin_comment', None),
-                'end_from': row.get('end_from', None),
-                'end_to': row.get('end_to', None),
-                'end_comment': row.get('end_comment', None)}
+                'begin_from': row.get('begin_from'),
+                'begin_to': row.get('begin_to'),
+                'begin_comment': row.get('begin_comment'),
+                'end_from': row.get('end_from'),
+                'end_to': row.get('end_to'),
+                'end_comment': row.get('end_comment')}
             if class_ in ['place', 'person', 'group'] and row.get('alias'):
                 insert_data['alias'] = row.get('alias').split(";")
             if class_ in g.class_groups['place']['classes'] \
@@ -143,6 +143,13 @@ def import_data_(project: Project, class_: str, data: list[Any]) -> None:
                 if coordinates := row.get('wkt'):
                     gis_data = get_coordinates_from_wkt(coordinates)
                 insert_data['gis'] = gis_data
+            if class_ == 'reference_system':
+                insert_data['website_url'] = row.get('website_url')
+                insert_data['resolver_url'] = row.get('resolver_url')
+                insert_data['example_id'] = row.get('example_id')
+                insert_data['reference_system_classes'] = (
+                    row.get('reference_system_classes'))
+                insert_data['api'] = None
             tmp_entity = insert(insert_data)
             entity = Entity.get_by_id(tmp_entity.id)
             db.import_data(
@@ -294,7 +301,7 @@ def get_coordinates_from_wkt(coordinates: str) -> dict[str, Any]:
     sorted_by_shape = defaultdict(list)
     for geom in geometries:
         sorted_by_shape[geom['geometry']['type'].lower()].append(geom)
-    # insert gis requires a json not a dict
+    # Insert gis requires a json not a dict
     return {k: json.dumps(v) for k, v in sorted_by_shape.items()}
 
 
