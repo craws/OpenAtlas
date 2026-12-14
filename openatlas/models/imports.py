@@ -5,16 +5,17 @@ import re
 from collections import defaultdict
 from typing import Any, Optional
 
+import validators
 from flask import g
 from flask_login import current_user
 from shapely import wkt
 from shapely.errors import ShapelyError
 from shapely.geometry import LineString, Point, Polygon, mapping
 
-from openatlas.api.import_scripts.util import (
-    get_match_types)
+from openatlas import app
 from openatlas.api.api_v04.resources.api_entity import ApiEntity
 from openatlas.api.api_v04.resources.error import EntityDoesNotExistError
+from openatlas.api.import_scripts.util import get_match_types
 from openatlas.database import imports as db
 from openatlas.database.connect import Transaction
 from openatlas.display.util2 import sanitize
@@ -144,12 +145,20 @@ def import_data_(project: Project, class_: str, data: list[Any]) -> None:
                     gis_data = get_coordinates_from_wkt(coordinates)
                 insert_data['gis'] = gis_data
             if class_ == 'reference_system':
-                insert_data['website_url'] = row.get('website_url')
-                insert_data['resolver_url'] = row.get('resolver_url')
+                if validators.url(row.get('website_url')):
+                    insert_data['website_url'] = row.get('website_url')
+                if validators.url(row.get('resolver_url')):
+                    insert_data['resolver_url'] = row.get('resolver_url')
                 insert_data['example_id'] = row.get('example_id')
-                insert_data['reference_system_classes'] = (
-                    row.get('reference_system_classes'))
-                insert_data['api'] = None
+                classes = []
+                for class_name in str(row.get('system_classes')).split():
+                    if class_name in g.classes and \
+                            'reference_system' in g.classes[class_name].extra:
+                        classes.append(class_name)
+                insert_data['reference_system_classes'] = classes
+                insert_data['api'] = ''
+                if row.get('api') in app.config['EXTERNAL_API']:
+                    insert_data['api'] = row.get('api')
             tmp_entity = insert(insert_data)
             entity = Entity.get_by_id(tmp_entity.id)
             db.import_data(

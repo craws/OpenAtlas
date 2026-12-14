@@ -276,36 +276,36 @@ def import_data(project_id: int, class_: str) -> str:
     class_label = g.classes[class_].label
     checks = CheckHandler()
     if form.validate_on_submit():
-        #try:
-        checked_data: list[Any] = []
-        table = check_data_for_table_representation(
-            form,
-            class_,
-            checks,
-            checked_data,
-            project)
-        # except Exception:
-        #     flash(_('error at import'), 'error')
-        #     return render_template(
-        #         'util/import_data.html',
-        #         form=form,
-        #         messages=checks.messages,
-        #         file_data=file_data,
-        #         title=_('import'),
-        #         crumbs=[
-        #             [_('admin'), f'{url_for('admin_index')}#tab-data'],
-        #             [_('import'), url_for('import_index')],
-        #             project,
-        #             class_label])
+        try:
+            checked_data: list[Any] = []
+            table = check_data_for_table_representation(
+                form,
+                class_,
+                checks,
+                checked_data,
+                project)
+        except Exception:
+            flash(_('error at import'), 'error')
+            return render_template(
+                'util/import_data.html',
+                form=form,
+                messages=checks.messages,
+                file_data=file_data,
+                title=_('import'),
+                crumbs=[
+                    [_('admin'), f'{url_for('admin_index')}#tab-data'],
+                    [_('import'), url_for('import_index')],
+                    project,
+                    class_label])
         if not form.preview.data \
                 and checked_data \
                 and (not file_data['backup_too_old'] or app.testing):
-            #try:
-            import_data_(project, class_, checked_data)
-            flash(f"{_('import of')}: {len(checked_data)}")
-            imported = True
-            #except Exception:  # pragma: no cover
-            #    flash(_('error transaction'), 'error')
+            try:
+                import_data_(project, class_, checked_data)
+                flash(f"{_('import of')}: {len(checked_data)}")
+                imported = True
+            except Exception:  # pragma: no cover
+                flash(_('error transaction'), 'error')
     return render_template(
         'util/import_data.html',
         form=form,
@@ -328,7 +328,7 @@ def check_data_for_table_representation(
         project: Project) -> Table:
     file_ = request.files['file']
     file_path: Path = (
-            app.config['TMP_PATH'] / secure_filename(str(file_.filename)))
+        app.config['TMP_PATH'] / secure_filename(str(file_.filename)))
     file_.save(str(file_path))
     data_frame: DataFrame = cast(
         DataFrame,
@@ -367,7 +367,10 @@ def check_data_for_table_representation(
         table_data.append(table_row)
         checked_data.append(checked_row)
     if form.duplicate.data and (duplicates := check_duplicates(class_, names)):
-        checks.set_warning('possible_duplicates', ', '.join(duplicates))
+        if class_ == 'reference_system':
+            checks.set_error('duplicate', ', '.join(duplicates))
+        else:
+            checks.set_warning('possible_duplicates', ', '.join(duplicates))
     if doubles := [i for i, count in Counter(origin_ids).items() if count > 1]:
         checks.set_error('double_ids_in_import', ', '.join(doubles))
     if origin_ids and (existing := get_origin_ids(project, origin_ids)):
@@ -629,8 +632,6 @@ def check_cell_value(
         case 'resolver_url' if value:
             if not validators2.url(value):
                 checks.set_warning('invalid URL', value)
-        case 'example_id' if value:
-            pass
         case 'system_classes' if value:
             valid_classes = []
             for class_name in str(value).split():
@@ -640,8 +641,8 @@ def check_cell_value(
                     continue
                 valid_classes.append(class_name)
             value = valid_classes
-        case 'api' if value:
-            pass
+        case 'api' if value and value not in app.config['EXTERNAL_API']:
+            checks.set_warning('invalid API', value)
     return str(value)
 
 
