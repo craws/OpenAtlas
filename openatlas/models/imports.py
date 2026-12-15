@@ -236,6 +236,9 @@ def link_types(
                     if (number.isdigit()
                             or number.replace('.', '', 1).isdigit()):
                         type_ids.append((entity_id, value_type[1]))
+    if data := row.get('default_type_id'):
+        if data.isdigit() and int(data) in g.reference_match_type.subs:
+            type_ids.append((data, None))
     checked_type_ids = [
         type_tuple for type_tuple in type_ids
         if check_type_id(type_tuple[0], class_)]

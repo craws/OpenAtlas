@@ -457,7 +457,7 @@ def get_allowed_columns(class_: str) -> dict[str, list[str]]:
     if class_ == 'reference_system':
         columns.extend([
             'website_url', 'resolver_url', 'example_id', 'api',
-            'system_classes'])
+            'system_classes', 'default_type_id'])
     return {
         'allowed': columns,
         'valid': [],
@@ -529,6 +529,10 @@ def check_cell_value(
                     checks.set_warning('invalid_value_type_values', id_)
                 value_types.append(';'.join(values))
             value = ' '.join(value_types)
+        case 'default_type_id' if value:
+            if not value.isdigit() \
+                    or int(value) not in g.reference_match_type.subs:
+                checks.set_warning('invalid_type_id', value)
         case 'reference_ids' if value:
             references = []
             if clean_references := clean_reference_pages(str(value)):
