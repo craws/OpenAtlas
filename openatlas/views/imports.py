@@ -345,7 +345,6 @@ def check_data_for_table_representation(
     for _index, row in data_frame.iterrows():
         if not row.get('id'):
             checks.set_warning('empty_ids')
-            continue
         if not row.get('name'):
             checks.set_warning('empty_names', row.get('id'))
             continue

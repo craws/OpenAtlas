@@ -120,8 +120,8 @@ class ImportTest(ImportTestCase):
         assert b'Dam' in rv.data
         (self.test_path / 'example_type.csv').unlink()
 
-        with open(self.static_path / 'examples' /  'example.csv', 'rb') \
-              as file:
+        with open(self.static_path / 'examples' / 'example.csv', 'rb') \
+                as file:
             rv = c.post(
                 url_for('import_data', class_='place', project_id=p_id),
                 data={'file': file, 'duplicate': True},
@@ -134,6 +134,18 @@ class ImportTest(ImportTestCase):
                 data={'file': file, 'duplicate': True},
                 follow_redirects=True)
         assert b'empty parend id' in rv.data
+
+        with open(
+                self.static_path / 'examples' / 'example_reference_system.csv',
+                'rb') as file:
+            rv = c.post(
+                url_for(
+                    'import_data',
+                    class_='reference_system',
+                    project_id=p_id),
+                data={'file': file},
+                follow_redirects=True)
+        assert b'Wikipedia' in rv.data
 
         with open(self.static_path / 'favicon.ico', 'rb') as file:
             rv = c.post(
@@ -241,6 +253,20 @@ class ImportTest(ImportTestCase):
         assert b'invalid parent class' in rv.data
         (self.test_path / 'invalid_3_modified.csv').unlink()
 
+        with open(self.test_path / 'invalid_4.csv', 'rb') as file:
+            rv = c.post(
+                url_for(
+                    'import_data',
+                    class_='reference_system',
+                    project_id=p_id),
+                data={'file': file},
+                follow_redirects=True)
+        # assert b'Error - duplicate: Wikidata' in rv.data
+        assert b'Warning - invalid type id' in rv.data
+        assert b'Warning - invalid URL' in rv.data
+        assert b'Warning - invalid API' in rv.data
+        assert b'Warning - invalid class' in rv.data
+
         data_frame = pd.read_csv(
             self.static_path / 'examples' / 'example.csv',
             keep_default_na=False)
@@ -307,7 +333,7 @@ class ImportTest(ImportTestCase):
         (self.test_path / 'example.csv').unlink()
 
         data_frame = pd.read_csv(
-            self.static_path / 'examples' /  'example_place_hierarchy.csv',
+            self.static_path / 'examples' / 'example_place_hierarchy.csv',
             keep_default_na=False)
         data_frame.at[7, 'parent_id'] = ''
         data_frame.at[7, 'openatlas_parent_id'] = place.id
