@@ -10,11 +10,14 @@ from config.default import FILES_PATH
 
 # CORS policy: Defines which domains can access the API from a browser.
 # The default is an empty string, which blocks all cross-origin requests.
-# To allow all domains (e.g., for a public, read-only API), set this to '*'
-# in your instance/production.py.
-# WARNING: Using '*' with endpoints that modify data (POST, PUT, DELETE)
-# and use cookie-based authentication creates a security risk (CSRF).
-CORS_ALLOWANCE = ''
+# To allow specific origins (recommended for authenticated APIs), set a
+# list of exact origins in instance/production.py, e.g.:
+#     CORS_ALLOWANCE = ['https://example.org']
+# To allow all domains (e.g., for a public API), set this to '*'.
+CORS_ALLOWANCE: str | list[str] = ''
+
+# Seconds that browsers may cache CORS preflight (OPTIONS) responses
+CORS_MAX_AGE: int = 86400
 
 # List of allowed IPs to access API services
 ALLOWED_IPS: list[str] = ['127.0.0.1']

@@ -1,5 +1,5 @@
-<link rel="stylesheet" href="{{ url_for('static', filename='vendor/text-annotation/style.css', v=config.VERSION) }}">
-<script src="{{ url_for('static', filename='vendor/text-annotation/text-annotation.iife.js', v=config.VERSION) }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='node_modules/@acdh-oeaw/text-annotation-widget/dist/style.css', v=config.VERSION) }}">
+<script src="{{ url_for('static', filename='node_modules/@acdh-oeaw/text-annotation-widget/dist/text-annotation.iife.js', v=config.VERSION) }}"></script>
 <div id="app"></div>
 <script>
   const linkedEntities = {{ field.linked_entities | tojson | safe }};
