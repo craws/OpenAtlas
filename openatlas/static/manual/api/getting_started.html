@@ -73,6 +73,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#access-modes">Access Modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#authentication-methods">Authentication Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cors-cross-origin-browser-access">CORS (Cross-Origin Browser Access)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#your-first-request-system-information">Your First Request: System Information</a></li>
 </ul>
 </li>
@@ -164,6 +165,20 @@ Include the token in the <code class="docutils literal notranslate"><span class=
 <p>If an external server needs access from a static IP address, an administrator
 can add that IP to the <code class="docutils literal notranslate"><span class="pre">ALLOWED_IPS</span></code> list in <code class="docutils literal notranslate"><span class="pre">instance/production.py</span></code>.</p>
 </section>
+</section>
+<section id="cors-cross-origin-browser-access">
+<h2>CORS (Cross-Origin Browser Access)<a class="headerlink" href="#cors-cross-origin-browser-access" title="Link to this heading"></a></h2>
+<p>By default, cross-origin browser requests to the API are blocked
+(<code class="docutils literal notranslate"><span class="pre">CORS_ALLOWANCE</span> <span class="pre">=</span> <span class="pre">''</span></code>). To allow a web frontend on another domain to call
+the API, configure <code class="docutils literal notranslate"><span class="pre">CORS_ALLOWANCE</span></code> in <code class="docutils literal notranslate"><span class="pre">instance/production.py</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Specific origins (recommended for protected/JWT APIs):</strong> Provide a list
+of exact origins, e.g. <code class="docutils literal notranslate"><span class="pre">CORS_ALLOWANCE</span> <span class="pre">=</span> <span class="pre">['https://example.org']</span></code>.</p></li>
+<li><p><strong>Public APIs:</strong> Use <code class="docutils literal notranslate"><span class="pre">CORS_ALLOWANCE</span> <span class="pre">=</span> <span class="pre">'*'</span></code> to allow any origin.</p></li>
+<li><p><strong>Preflight caching:</strong> <code class="docutils literal notranslate"><span class="pre">CORS_MAX_AGE</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">86400</span></code> seconds
+(24 hours) and controls the <code class="docutils literal notranslate"><span class="pre">Access-Control-Max-Age</span></code> header on
+<code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code> preflight responses.</p></li>
+</ul>
 </section>
 <section id="your-first-request-system-information">
 <h2>Your First Request: System Information<a class="headerlink" href="#your-first-request-system-information" title="Link to this heading"></a></h2>
