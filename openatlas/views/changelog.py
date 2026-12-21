@@ -18,6 +18,7 @@ versions = {
     '9.7.0': ['TBA', {
         'feature': {
             '2874': 'Merge OpenAtlas classes Place and Object location',
+            '2643': 'Import functions for reference systems',
             '2824': 'Unlink entities from an annotation'}}],
     '9.6.0': ['2026-12-01', {
         'feature': {
