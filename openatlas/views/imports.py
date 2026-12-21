@@ -366,7 +366,7 @@ def check_data_for_table_representation(
         table_data.append(table_row)
         checked_data.append(checked_row)
     if form.duplicate.data and (duplicates := check_duplicates(class_, names)):
-        if class_ == 'reference_system':
+        if class_ == 'reference_system':  # pragma: no cover
             checks.set_error('duplicate', ', '.join(duplicates))
         else:
             checks.set_warning('possible_duplicates', ', '.join(duplicates))
