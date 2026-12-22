@@ -10,12 +10,10 @@ from werkzeug.wrappers import Response
 from openatlas import app
 from openatlas.display.tab import Tab
 from openatlas.display.table import entity_table
-from openatlas.display.util import (
-    required_group)
-from openatlas.display.image_processing import (check_iiif_activation,
-                                                check_iiif_file_exist,
-                                                convert_image_to_iiif,
-                                                delete_iiif_image)
+from openatlas.display.util import required_group
+from openatlas.display.image_processing import (
+    check_iiif_activation, check_iiif_file_exist, convert_image_to_iiif,
+    delete_iiif_image)
 from openatlas.display.util2 import is_authorized
 from openatlas.models.entity import Entity
 from openatlas.models.settings import set_logo
@@ -42,9 +40,13 @@ def display_file(name: str) -> Any:
 
 @app.route('/display/custom_logo/<ext>')
 def display_custom_logo(ext: str) -> Any:
-    return send_from_directory(
-        app.config['UPLOAD_PATH'],
-        g.settings['logo_file_id'] + ext)
+    custom_logo = ''
+    ext = ext.replace('.', '')
+    if ext in g.settings.get('file_upload_allowed_extension'):
+        custom_logo = send_from_directory(
+            app.config['UPLOAD_PATH'],
+            f'{g.settings['logo_file_id']}.{ext}')
+    return custom_logo
 
 
 @app.route('/set_profile_image/<int:id_>/<int:origin_id>')

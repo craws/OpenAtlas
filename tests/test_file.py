@@ -33,7 +33,7 @@ class FileTest(TestBaseCase):
         assert b'An entry has been created' in rv.data
 
         rv = c.get(url_for('display_custom_logo', ext='no.logo'))
-        assert b'404' in rv.data
+        assert b'logo' not in rv.data
 
         with app.test_request_context():
             app.preprocess_request()
