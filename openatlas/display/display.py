@@ -173,14 +173,24 @@ class Display:
             if name != 'info' and not tab.table.rows:
                 empty_tabs.append(name)
         if empty_tabs:
+            if 'unused_classes' in \
+                    self.entity.class_.display['additional_tabs']:
+                self.tabs['unused_classes'] = Tab(
+                    'unused_classes',
+                    _('unused classes'),
+                    content='')
             self.tabs['additional'] = Tab(
                 'additional',
-                f'+ {uc_first(_('add'))}')
-            self.tabs['additional'].content = ''
+                f'+ {uc_first(_('add'))}',
+                content='')
             for name in empty_tabs:
                 if self.tabs[name].buttons \
                         and self.entity.category != 'system':
-                    self.tabs['additional'].content += \
+                    tab_name = 'additional'
+                    if name != 'note' and 'unused_classes' in \
+                            self.entity.class_.display['additional_tabs']:
+                        tab_name = 'unused_classes'
+                    self.tabs[tab_name].content += \
                         f'<h2>{self.tabs[name].label}</h2>' + \
                         button_bar(self.tabs[name].buttons)
                 del self.tabs[name]

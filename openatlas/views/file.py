@@ -40,7 +40,7 @@ def display_file(name: str) -> Any:
 
 @app.route('/display/custom_logo/<ext>')
 def display_custom_logo(ext: str) -> Any:
-    custom_logo = ''
+    custom_logo: Any = ''
     ext = ext.replace('.', '')
     if ext in g.settings.get('file_upload_allowed_extension'):
         custom_logo = send_from_directory(
