@@ -68,12 +68,11 @@ Admins and manager can add, update, and delete external reference systems.
 * **Description** - a short description, shown in forms when mouse over
   the **i** icon
 
-Classes can be removed from a reference system by clicking on the tab with the
-corresponding class name and clicking the **Remove** button. This button is
-only available if there are no entities of this class linked to it yet.
+Classes specified for a reference systems that weren't used are shown in the
+**Unused classes** tab of the detail view and can be removed there.
 
 Reference systems can be deleted only if no classes are attached to it.
-Wikidata and GeoNames are integrated into OpenAtlas and cannot be deleted but,
+Integrated reference systems like Wikidata and GeoNames cannot be deleted but,
 if desired, can be disabled by removing the classes.
 
 Included by default
