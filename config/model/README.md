@@ -105,6 +105,7 @@ Description of the structure for classes used in the classes directory.
     * **note** - possibility to add notes
     * **person_place** - show event places at an actor view
     * **place_person** - show involved actors of events at a place view
+    * **unused_classes** - show unused classes of reference systems
   * **additional_information** - labels can be set optionally
     * **file_size** - used for files
     * **file_extension** - used for files
