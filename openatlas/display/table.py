@@ -245,6 +245,8 @@ def get_table_cell_content(
             html = link(_('set'), url_for('logo', id_=e.id))
         case 'size':
             html = e.get_file_size()
+        case 'system_classes':
+            html = ', '.join(g.classes[class_].label for class_ in e.classes)
         case 'type' | 'license':
             html = link(e.standard_type)
             if forms:
