@@ -10,7 +10,12 @@ from openatlas.api.api_v1.routes import (
 from openatlas.api.api_v1.routes.metadata import api_v1_metadata
 
 app.config['PROPAGATE_EXCEPTIONS'] = True
-CORS(app, resources={r"/api/*": {"origins": app.config['CORS_ALLOWANCE']}})
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": app.config['CORS_ALLOWANCE'],
+            "max_age": app.config['CORS_MAX_AGE']}})
 
 app.register_api(api_v1_root)
 app.register_api(api_v1_system)

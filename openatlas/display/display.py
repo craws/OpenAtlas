@@ -114,26 +114,14 @@ class Display:
         for name, relation in self.entity.class_.relations.items():
             if not relation.mode == 'tab':
                 continue
-            entity_for_links = self.entity
-            if self.entity.class_.name == 'place' \
-                    and self.entity.location \
-                    and relation.reverse_relation \
-                    and relation.reverse_relation.classes \
-                    == ['object_location']:
-                entity_for_links = self.entity.location
             items = []
-            for item in entity_for_links.get_links(
+            for item in self.entity.get_links(
                     relation.property,
                     relation.classes,
                     relation.inverse):
-                if item.domain.class_.name == 'object_location':
-                    item.domain = item.domain.get_linked_entity_safe(
-                        'P53',
-                        inverse=True,
-                        types=True)
                 items.append(item)
             if relation.name == 'relative':
-                for item in entity_for_links.get_links(
+                for item in self.entity.get_links(
                         relation.property,
                         relation.classes,
                         not relation.inverse):
@@ -185,14 +173,24 @@ class Display:
             if name != 'info' and not tab.table.rows:
                 empty_tabs.append(name)
         if empty_tabs:
+            if 'unused_classes' in \
+                    self.entity.class_.display['additional_tabs']:
+                self.tabs['unused_classes'] = Tab(
+                    'unused_classes',
+                    _('unused classes'),
+                    content='')
             self.tabs['additional'] = Tab(
                 'additional',
-                f'+ {uc_first(_('add'))}')
-            self.tabs['additional'].content = ''
+                f'+ {uc_first(_('add'))}',
+                content='')
             for name in empty_tabs:
                 if self.tabs[name].buttons \
                         and self.entity.category != 'system':
-                    self.tabs['additional'].content += \
+                    tab_name = 'additional'
+                    if name != 'note' and 'unused_classes' in \
+                            self.entity.class_.display['additional_tabs']:
+                        tab_name = 'unused_classes'
+                    self.tabs[tab_name].content += \
                         f'<h2>{self.tabs[name].label}</h2>' + \
                         button_bar(self.tabs[name].buttons)
                 del self.tabs[name]
@@ -271,10 +269,9 @@ class Display:
                 ['P11', 'P14', 'P22', 'P23', 'P25'],
                 class_groups['event']['classes'],
                 inverse=True):
-            for location in event.get_linked_entities(
+            for place in event.get_linked_entities(
                     ['P7', 'P26', 'P27'],
-                    ['object_location']):
-                place = location.get_linked_entity_safe('P53', inverse=True)
+                    ['place']):
                 self.linked_places[place.id] = place
         self.tabs['place'] = Tab(
             'place',
@@ -282,8 +279,7 @@ class Display:
 
     def add_place_person_tab(self) -> None:
         persons = {}
-        location = self.entity.get_linked_entity_safe('P53')
-        for event in location.get_linked_entities(
+        for event in self.entity.get_linked_entities(
                 ['P7', 'P26', 'P27'],
                 class_groups['event']['classes'],
                 inverse=True):
@@ -455,8 +451,7 @@ class Display:
                         relation.property,
                         relation.classes,
                         relation.inverse):
-                    if e.class_.name == 'object_location':
-                        e = e.get_linked_entity_safe('P53', True)
+                    if e.class_.name == 'place':
                         self.linked_places[e.id] = e
                     if name == 'place_from':
                         self.data['begin'] = \

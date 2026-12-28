@@ -44,8 +44,26 @@ Description of the structure for classes used in the classes directory.
 
 * **label** - optional (default = class name)
 * **attributes**
-  * **values**: name, alias, dates, location, description
-  * **options**: label, required, annotated (only for description)
+  * **name**: most entities have this set as required
+    * **label**
+    * **required**
+  * **alias**: possibility to add aliases
+    * **label**
+    * **required**
+  * **dates**: possibility to specify dates
+    * **label**
+    * **required**
+  * **location**: possibility to connected with GIS data
+    * **label**
+    * **required**
+  * **description**: with options for label, required and annotated
+    * **label**
+    * **required**
+    * **annotated** - if text annotation is enabled
+  * **includes**: for shortcuts, used e.g. at model checks
+    * **cidoc_class**: the class that is included
+    * **via**: the property the included class is linked with
+    * **inverse**: the direction of the link via specified property
 * **relations** - the order affects display of entity views and forms
   * **label** - optional (default = relation name)
   * **classes** - a list of related OpenAtlas classes
@@ -87,6 +105,7 @@ Description of the structure for classes used in the classes directory.
     * **note** - possibility to add notes
     * **person_place** - show event places at an actor view
     * **place_person** - show involved actors of events at a place view
+    * **unused_classes** - show unused classes of reference systems
   * **additional_information** - labels can be set optionally
     * **file_size** - used for files
     * **file_extension** - used for files
