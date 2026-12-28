@@ -25,28 +25,41 @@ def get_by_id(id_: int) -> list[dict[str, Any]]:
     return [get_geometry_dict(row) for row in list(g.cursor)]
 
 
+# Geometries of the entities themselves and of places linked to them
+TARGETS = """
+    WITH targets AS (
+        SELECT id AS entity_id, id AS location_id
+        FROM model.entity
+        WHERE id IN %(ids)s
+        UNION
+        SELECT domain_id AS entity_id, range_id AS location_id
+        FROM model.link
+        WHERE property_code IN ('P74', 'OA8', 'OA9', 'P7', 'P26', 'P27')
+        AND domain_id IN %(ids)s)
+    """
+
+
 def get_by_entity_ids(ids: list[int]) -> dict[int, list[dict[str, Any]]]:
+    if not ids:
+        return {}  # pragma: no cover
     g.cursor.execute(
-        """
+        TARGETS + """
         SELECT
             g.id,
-            l.domain_id as entity_id,
-            g.entity_id as location_id,
+            t.entity_id,
+            t.location_id,
             g.name,
             g.description,
             g.type,
             public.ST_AsGeoJSON(geom_point) AS point,
             public.ST_AsGeoJSON(geom_linestring) AS linestring,
             public.ST_AsGeoJSON(ST_ForcePolygonCCW(geom_polygon)) AS polygon
-        FROM model.link l
-        JOIN model.gis g ON l.range_id = g.entity_id
-        WHERE l.property_code in
-            ('P53', 'P74', 'OA8', 'OA9', 'P7', 'P26', 'P27')
-        AND l.domain_id IN %(ids)s
-        AND (
-            geom_point IS NOT NULL
+        FROM targets t
+        JOIN model.gis g ON g.entity_id = t.location_id
+        WHERE geom_point IS NOT NULL
             OR geom_linestring IS NOT NULL
-            OR geom_polygon IS NOT NULL);
+            OR geom_polygon IS NOT NULL
+        ORDER BY t.entity_id, g.id, t.location_id;
         """,
         {'ids': tuple(ids)})
     locations = defaultdict(list)
@@ -68,18 +81,19 @@ def get_geometry_dict(row: dict[str, Any]) -> dict[str, Any]:
         if row['description'] else ''
     geometry['shapeType'] = (
         row['type'].replace('"', '\"')) if row['type'] else ''
-    geometry['locationId'] = row.get('location_id')
     geometry['placeId'] = row.get('entity_id')
     return geometry
 
 
 def get_centroids_by_entities(ids: list[int]) -> dict[int, list[Any]]:
+    if not ids:
+        return {}  # pragma: no cover
     g.cursor.execute(
-        """
+        TARGETS + """
         SELECT
             g.id,
-            l.domain_id as entity_id,
-            g.entity_id as location_id,
+            t.entity_id,
+            t.location_id,
             g.name,
             g.description,
             g.type,
@@ -89,12 +103,10 @@ def get_centroids_by_entities(ids: list[int]) -> dict[int, list[Any]]:
             CASE WHEN geom_polygon IS NULL THEN NULL ELSE
                 public.ST_AsGeoJSON(public.ST_PointOnSurface(geom_polygon))
                 END AS polygon_point
-        FROM model.link l
-        JOIN model.gis g ON l.range_id = g.entity_id
-        WHERE l.property_code in
-            ('P53', 'P74', 'OA8', 'OA9', 'P7', 'P26', 'P27')
-        AND l.domain_id IN %(ids)s
-        AND (geom_linestring IS NOT NULL OR geom_polygon IS NOT NULL);
+        FROM targets t
+        JOIN model.gis g ON g.entity_id = t.location_id
+        WHERE geom_linestring IS NOT NULL OR geom_polygon IS NOT NULL
+        ORDER BY t.entity_id, g.id, t.location_id;
         """,
         {'ids': tuple(ids)})
     locations = defaultdict(list)
@@ -116,7 +128,6 @@ def get_centroid_dict(row: dict[str, Any]) -> dict[str, Any]:
     geometry['description'] = row['description'].replace('"', '\"') \
         if row['description'] else ''
     geometry['shapeType'] = 'centerpoint'
-    geometry['locationId'] = row.get('location_id')
     geometry['placeId'] = row.get('entity_id')
     return geometry
 
@@ -186,8 +197,7 @@ def get_all(extra_ids: list[int]) -> list[dict[str, Any]]:
     g.cursor.execute(
         """
         SELECT
-            object.id AS object_id,
-            g.entity_id AS location_id,
+            g.entity_id,
             g.id,
             g.name,
             g.description,
@@ -198,20 +208,15 @@ def get_all(extra_ids: list[int]) -> list[dict[str, Any]]:
             CASE WHEN geom_polygon IS NULL THEN NULL ELSE
                 public.ST_AsGeoJSON(public.ST_PointOnSurface(geom_polygon))
                 END AS polygon_point,
-            object.name AS object_name,
-            object.description AS object_desc,
+            e.id AS entity_id,
+            e.name AS entity_name,
+            e.description AS entity_description,
             string_agg(CAST(t.range_id AS text), ',') AS types
-        FROM model.entity place
-        JOIN model.link l ON place.id = l.range_id
-        JOIN model.entity object ON l.domain_id = object.id
-        JOIN model.gis g ON place.id = g.entity_id
-        LEFT JOIN model.link t ON object.id = t.domain_id
-            AND t.property_code = 'P2'
-        WHERE place.openatlas_class_name = 'object_location'
-            AND l.property_code = 'P53'
-            AND (object.openatlas_class_name = 'place'
-                OR object.id IN %(extra_ids)s)
-        GROUP BY object.id, g.id;
+        FROM model.gis g
+        JOIN model.entity e ON g.entity_id = e.id
+        LEFT JOIN model.link t ON e.id = t.domain_id AND t.property_code = 'P2'
+        WHERE e.openatlas_class_name = 'place' OR e.id IN %(extra_ids)s
+        GROUP BY e.id, g.id;
         """,
         {'extra_ids': tuple(extra_ids)})
     return list(g.cursor)

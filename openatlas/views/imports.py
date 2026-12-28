@@ -14,20 +14,19 @@ from werkzeug.utils import redirect, secure_filename
 from werkzeug.wrappers import Response
 from wtforms import (
     BooleanField, FileField, StringField, TextAreaField, validators)
+import validators as validators2
+
 
 from openatlas import app
-from openatlas.api.import_scripts.util import (
-    get_match_types)
 from openatlas.api.api_v04.resources.api_entity import ApiEntity
 from openatlas.api.api_v04.resources.error import EntityDoesNotExistError
+from openatlas.api.import_scripts.util import get_match_types
 from openatlas.display.tab import Tab
 from openatlas.display.table import Table
 from openatlas.display.util import (
     button, button_bar, description, get_backup_file_data, link,
     required_group)
-from openatlas.display.util2 import (
-    is_authorized,
-    manual, uc_first)
+from openatlas.display.util2 import is_authorized, manual, uc_first
 from openatlas.forms.display import display_form
 from openatlas.forms.field import SubmitField
 from openatlas.models.dates import (
@@ -140,7 +139,7 @@ def import_index() -> str:
             project.description])
     buttons = [manual('admin/import')]
     if is_authorized('manager'):
-        buttons.append(button(_('project'), url_for('import_project_insert')))
+        buttons.append(button(_('project'), url_for('project_insert')))
     return render_template(
         'content.html',
         content=table.display(),
@@ -153,12 +152,12 @@ def import_index() -> str:
 
 @app.route('/import/project/insert', methods=['GET', 'POST'])
 @required_group('manager')
-def import_project_insert() -> str | Response:
+def project_insert() -> str | Response:
     form = ProjectForm()
     if form.validate_on_submit():
         id_ = Project.insert(form.name.data, form.description.data)
         flash(_('project inserted'))
-        return redirect(url_for('import_project_view', id_=id_))
+        return redirect(url_for('project_view', id_=id_))
     return render_template(
         'content.html',
         content=display_form(form, manual_page='admin/import'),
@@ -171,18 +170,16 @@ def import_project_insert() -> str | Response:
 
 @app.route('/import/project/view/<int:id_>')
 @required_group('contributor')
-def import_project_view(id_: int) -> str:
+def project_view(id_: int) -> str:
     project = Project.get_by_id(id_)
     content = ''
     if is_authorized('manager'):
         content = button_bar([
             manual('admin/import'),
-            button(
-                _('edit'),
-                url_for('import_project_update', id_=project.id)),
+            button(_('edit'), url_for('project_update', id_=project.id)),
             button(
                 _('delete'),
-                url_for('import_project_delete', id_=project.id),
+                url_for('project_delete', id_=project.id),
                 onclick="return confirm('" +
                         _('delete %(name)s?',
                           name=project.name.replace("'", "")) +
@@ -193,9 +190,10 @@ def import_project_view(id_: int) -> str:
                 ['source'] \
                 + g.class_groups['event']['classes'] \
                 + g.class_groups['actor']['classes'] \
-                + ['place', 'artifact', 'bibliography', 'edition', 'type']:
+                + ['place', 'artifact', 'bibliography', 'edition', 'type',
+                    'reference_system']:
             buttons.append(button(
-                _(class_),
+                g.classes[class_].label,
                 url_for('import_data', project_id=project.id, class_=class_)))
         content += button_bar(buttons)
     content += description(project.description)
@@ -224,7 +222,7 @@ def import_project_view(id_: int) -> str:
 
 @app.route('/import/project/update/<int:id_>', methods=['GET', 'POST'])
 @required_group('manager')
-def import_project_update(id_: int) -> str | Response:
+def project_update(id_: int) -> str | Response:
     project = Project.get_by_id(id_)
     form = ProjectForm(obj=project)
     form.project_id = id_
@@ -233,7 +231,7 @@ def import_project_update(id_: int) -> str | Response:
         project.description = form.description.data
         project.update()
         flash(_('project updated'))
-        return redirect(url_for('import_project_view', id_=project.id))
+        return redirect(url_for('project_view', id_=project.id))
     return render_template(
         'content.html',
         content=display_form(form, manual_page='admin/import'),
@@ -247,7 +245,7 @@ def import_project_update(id_: int) -> str | Response:
 
 @app.route('/import/project/delete/<int:id_>')
 @required_group('manager')
-def import_project_delete(id_: int) -> Response:
+def project_delete(id_: int) -> Response:
     Project.delete(id_)
     flash(_('project deleted'))
     return redirect(url_for('import_index'))
@@ -330,7 +328,7 @@ def check_data_for_table_representation(
         project: Project) -> Table:
     file_ = request.files['file']
     file_path: Path = (
-            app.config['TMP_PATH'] / secure_filename(str(file_.filename)))
+        app.config['TMP_PATH'] / secure_filename(str(file_.filename)))
     file_.save(str(file_path))
     data_frame: DataFrame = cast(
         DataFrame,
@@ -347,7 +345,6 @@ def check_data_for_table_representation(
     for _index, row in data_frame.iterrows():
         if not row.get('id'):
             checks.set_warning('empty_ids')
-            continue
         if not row.get('name'):
             checks.set_warning('empty_names', row.get('id'))
             continue
@@ -369,7 +366,10 @@ def check_data_for_table_representation(
         table_data.append(table_row)
         checked_data.append(checked_row)
     if form.duplicate.data and (duplicates := check_duplicates(class_, names)):
-        checks.set_warning('possible_duplicates', ', '.join(duplicates))
+        if class_ == 'reference_system':  # pragma: no cover
+            checks.set_error('duplicate', ', '.join(duplicates))
+        else:
+            checks.set_warning('possible_duplicates', ', '.join(duplicates))
     if doubles := [i for i, count in Counter(origin_ids).items() if count > 1]:
         checks.set_error('double_ids_in_import', ', '.join(doubles))
     if origin_ids and (existing := get_origin_ids(project, origin_ids)):
@@ -453,6 +453,10 @@ def get_allowed_columns(class_: str) -> dict[str, list[str]]:
         columns.extend(['parent_id', 'openatlas_parent_id'])
     if class_ in ['place', 'type']:
         columns.extend(['openatlas_class'])
+    if class_ == 'reference_system':
+        columns.extend([
+            'website_url', 'resolver_url', 'example_id', 'api',
+            'system_classes', 'default_type_id'])
     return {
         'allowed': columns,
         'valid': [],
@@ -524,6 +528,10 @@ def check_cell_value(
                     checks.set_warning('invalid_value_type_values', id_)
                 value_types.append(';'.join(values))
             value = ' '.join(value_types)
+        case 'default_type_id' if value:
+            if not value.isdigit() \
+                    or int(value) not in g.reference_match_type.subs:
+                checks.set_warning('invalid_type_id', value)
         case 'reference_ids' if value:
             references = []
             if clean_references := clean_reference_pages(str(value)):
@@ -621,6 +629,23 @@ def check_cell_value(
                 else:
                     value = error_span(value)
                 checks.set_warning('invalid_match_type', id_)
+        case 'website_url' if value:
+            if not validators2.url(value):
+                checks.set_warning('invalid URL', value)
+        case 'resolver_url' if value:
+            if not validators2.url(value):
+                checks.set_warning('invalid URL', value)
+        case 'system_classes' if value:
+            valid_classes = []
+            for class_name in str(value).split():
+                if class_name not in g.classes or 'reference_system' \
+                        not in g.classes[class_name].extra:
+                    checks.set_warning('invalid class', class_name)
+                    continue
+                valid_classes.append(class_name)
+            value = valid_classes
+        case 'api' if value and value not in app.config['EXTERNAL_API']:
+            checks.set_warning('invalid API', value)
     return str(value)
 
 

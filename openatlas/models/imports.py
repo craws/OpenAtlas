@@ -5,16 +5,17 @@ import re
 from collections import defaultdict
 from typing import Any, Optional
 
+import validators
 from flask import g
 from flask_login import current_user
 from shapely import wkt
 from shapely.errors import ShapelyError
 from shapely.geometry import LineString, Point, Polygon, mapping
 
-from openatlas.api.import_scripts.util import (
-    get_match_types)
+from openatlas import app
 from openatlas.api.api_v04.resources.api_entity import ApiEntity
 from openatlas.api.api_v04.resources.error import EntityDoesNotExistError
+from openatlas.api.import_scripts.util import get_match_types
 from openatlas.database import imports as db
 from openatlas.database.connect import Transaction
 from openatlas.display.util2 import sanitize
@@ -129,12 +130,12 @@ def import_data_(project: Project, class_: str, data: list[Any]) -> None:
                 'name': row['name'],
                 'openatlas_class_name': class_,
                 'description': description,
-                'begin_from': row.get('begin_from', None),
-                'begin_to': row.get('begin_to', None),
-                'begin_comment': row.get('begin_comment', None),
-                'end_from': row.get('end_from', None),
-                'end_to': row.get('end_to', None),
-                'end_comment': row.get('end_comment', None)}
+                'begin_from': row.get('begin_from'),
+                'begin_to': row.get('begin_to'),
+                'begin_comment': row.get('begin_comment'),
+                'end_from': row.get('end_from'),
+                'end_to': row.get('end_to'),
+                'end_comment': row.get('end_comment')}
             if class_ in ['place', 'person', 'group'] and row.get('alias'):
                 insert_data['alias'] = row.get('alias').split(";")
             if class_ in g.class_groups['place']['classes'] \
@@ -143,8 +144,23 @@ def import_data_(project: Project, class_: str, data: list[Any]) -> None:
                 if coordinates := row.get('wkt'):
                     gis_data = get_coordinates_from_wkt(coordinates)
                 insert_data['gis'] = gis_data
+            if class_ == 'reference_system':
+                if validators.url(row.get('website_url')):
+                    insert_data['website_url'] = row.get('website_url')
+                if validators.url(row.get('resolver_url')):
+                    insert_data['resolver_url'] = row.get('resolver_url')
+                insert_data['example_id'] = row.get('example_id')
+                classes = []
+                for class_name in str(row.get('system_classes')).split():
+                    if class_name in g.classes and \
+                            'reference_system' in g.classes[class_name].extra:
+                        classes.append(class_name)
+                insert_data['reference_system_classes'] = classes
+                insert_data['api'] = ''
+                if row.get('api') in app.config['EXTERNAL_API']:
+                    insert_data['api'] = row.get('api')  # pragma: no cover
             tmp_entity = insert(insert_data)
-            entity = Entity.get_by_id(tmp_entity.id, with_location=True)
+            entity = Entity.get_by_id(tmp_entity.id)
             db.import_data(
                 project.id,
                 entity.id,
@@ -220,6 +236,9 @@ def link_types(
                     if (number.isdigit()
                             or number.replace('.', '', 1).isdigit()):
                         type_ids.append((entity_id, value_type[1]))
+    if data := row.get('default_type_id'):  # pragma: no cover
+        if data.isdigit() and int(data) in g.reference_match_type.subs:
+            type_ids.append((data, None))
     checked_type_ids = [
         type_tuple for type_tuple in type_ids
         if check_type_id(type_tuple[0], class_)]
@@ -227,8 +246,8 @@ def link_types(
     for type_tuple in sorted_type_ids['types']:
         entity.link('P2', g.types[int(type_tuple[0])], type_tuple[1])
     for type_tuple in sorted_type_ids['administrative_units']:
-        if entity.location:
-            entity.location.link(
+        if entity.class_.name == 'place':
+            entity.link(
                 'P89',
                 g.types[int(type_tuple[0])],
                 type_tuple[1])
@@ -294,7 +313,7 @@ def get_coordinates_from_wkt(coordinates: str) -> dict[str, Any]:
     sorted_by_shape = defaultdict(list)
     for geom in geometries:
         sorted_by_shape[geom['geometry']['type'].lower()].append(geom)
-    # insert gis requires a json not a dict
+    # Insert gis requires a json not a dict
     return {k: json.dumps(v) for k, v in sorted_by_shape.items()}
 
 

@@ -1,0 +1,2 @@
+id,name,description,default_type_id,website_url,resolver_url,example_id,api,system_classes
+,GeoNames,,777,invalid_url,invalid_url,,invalid_api,non_class
