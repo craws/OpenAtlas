@@ -67,7 +67,7 @@ def get_class_count() -> dict[str, int]:
 
 def get_classes() -> None:
     g.class_groups = class_groups
-    classes = {}
+    classes: dict[str, Any] = {}
     for row in db.get_classes():
         model_ = get_model(row['name'])
         relations = {
@@ -87,10 +87,15 @@ def get_classes() -> None:
             display=model_['display'],
             extra=model_['extra'])
     g.classes = classes
+    g.cidoc_class_includes = {}
 
     # Set default reverse relations with first relation class which is good
     # enough for most cases. If not, call it again with a specific class.
     for class_ in classes.values():
+        model_ = get_model(class_.name)
+        if includes := model_['attributes'].get('includes'):
+            g.cidoc_class_includes[g.classes[class_.name].cidoc_class.code] \
+                = includes['cidoc_class']
         for relation in class_.relations.values():
             if relation.classes:
                 relation.reverse_relation = get_reverse_relation(
@@ -104,15 +109,9 @@ def get_reverse_relation(
         relation: Relation,
         related_class_name: str) -> Relation | None:
     if relation.classes:
-        related_class = \
-            g.classes[related_class_name.replace('object_location', 'place')]
+        related_class = g.classes[related_class_name]
         for relation2 in related_class.relations.values():
             if class_.name in relation2.classes \
-                    and relation.property == relation2.property \
-                    and relation.inverse != relation2.inverse:
-                return relation2
-            if class_.name == 'place' and 'object_location' \
-                    in relation2.classes \
                     and relation.property == relation2.property \
                     and relation.inverse != relation2.inverse:
                 return relation2

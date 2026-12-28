@@ -59,6 +59,19 @@ Include the token in the ``Authorization`` header of every request:
 If an external server needs access from a static IP address, an administrator
 can add that IP to the ``ALLOWED_IPS`` list in ``instance/production.py``.
 
+CORS (Cross-Origin Browser Access)
+----------------------------------
+By default, cross-origin browser requests to the API are blocked
+(``CORS_ALLOWANCE = ''``). To allow a web frontend on another domain to call
+the API, configure ``CORS_ALLOWANCE`` in ``instance/production.py``:
+
+* **Specific origins (recommended for protected/JWT APIs):** Provide a list
+  of exact origins, e.g. ``CORS_ALLOWANCE = ['https://example.org']``.
+* **Public APIs:** Use ``CORS_ALLOWANCE = '*'`` to allow any origin.
+* **Preflight caching:** ``CORS_MAX_AGE`` defaults to ``86400`` seconds
+  (24 hours) and controls the ``Access-Control-Max-Age`` header on
+  ``OPTIONS`` preflight responses.
+
 Your First Request: System Information
 --------------------------------------
 The endpoint ``/api/1/system/info`` returns global configuration parameters

@@ -48,8 +48,8 @@ class_groups = {
         'label': _('reference system'),
         'classes': ['reference_system'],
         'table_columns': [
-            'name', 'count', 'website_url', 'resolver_url', 'example_id',
-            'default_precision', 'api', 'description']},
+            'name', 'count', 'system_classes', 'website_url', 'resolver_url',
+            'example_id', 'default_precision', 'api', 'description']},
     'source': {
         'name': 'source',
         'label': _('source'),

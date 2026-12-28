@@ -257,4 +257,16 @@ description linked to it via:
    P2 (has type) - P3 (has note) - E62 (String)
    P2 (has type) - P43 (has dimension) - E54 (Dimension)
 
+Merging of Place and Physical Thing in the OpenAtlas class Place
+------------------------------------------------------------------------
 
+In the UI, **Place** (E53) and **Physical Thing** (E18) are always dealt with
+in combination via the property **has former or current location** (P53) when
+adding a Place, Feature or similar.
+
+To avoid the overhead to map them separately they were merged to the OpenAtlas
+class **Place** at
+the database and application code level in version **9.7.0**, as defined in
+the model config.
+
+If needed, this shortcut can be resolve via the API.
