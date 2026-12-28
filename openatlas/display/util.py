@@ -499,7 +499,7 @@ def link(
     elif isinstance(object_, Project):
         html = link(
             object_.name,
-            url or url_for('import_project_view', id_=object_.id),
+            url or url_for('project_view', id_=object_.id),
             uc_first_=False,
             external=external)
     elif isinstance(object_, User):

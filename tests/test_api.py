@@ -58,16 +58,16 @@ class Api(ApiTestCase):
                 'api_04.network_visualisation',
                 exclude_system_classes='type'))
         rv = rv.get_json()
-        assert len(rv['results']) == 72
+        assert len(rv['results']) == 71
         rv = c.get(
             url_for(
                 'api_04.network_visualisation',
                 linked_to_ids=e.boundary_mark.id))
         rv = rv.get_json()
-        assert len(rv['results']) == 16
+        assert len(rv['results']) == 23
         rv = c.get(url_for('api_04.network_visualisation', download=True))
         rv = rv.get_json()
-        assert len(rv['results']) == 172
+        assert len(rv['results']) == 173
 
         rv = c.get(
             url_for(
@@ -86,11 +86,20 @@ class Api(ApiTestCase):
         rv = c.get(
             url_for(
                 'api_04.ego_network_visualisation',
+                id_=e.feature.id,
+                depth=10,
+                linked_to_ids=e.case_study.id))
+        rv = rv.get_json()
+        assert {e.feature.name, e.place.name}.issubset(
+            {item['label'] for item in rv['results']})
+        rv = c.get(
+            url_for(
+                'api_04.ego_network_visualisation',
                 id_=e.place.id,
                 depth=10,
                 linked_to_ids=e.boundary_mark.id))
         rv = rv.get_json()
-        assert len(rv['results']) == 2
+        assert len(rv['results']) == 0
         rv = c.get(
             url_for(
                 'api_04.ego_network_visualisation',
@@ -139,11 +148,16 @@ class Api(ApiTestCase):
         assert timespan['end']['latest'] == '2019-03-01T23:59:59'
         assert rv['types'][0]['identifier']
         assert rv['types'][0]['label'] == 'Boundary Mark'
-        assert rv['relations'][1]['label'] == 'Height'
-        assert rv['relations'][1]['relationDescription'] == '23.0'
-        assert rv['relations'][0]['relationTo']
-        assert rv['relations'][0]['relationType'] == 'crm:P2 has type'
-        assert rv['relations'][0]['relationSystemClass'] == 'type'
+        height_relation = next(
+            relation for relation in rv['relations']
+            if relation['label'] == 'Height')
+        boundary_mark_relation = next(
+            relation for relation in rv['relations']
+            if relation['label'] == 'Boundary Mark')
+        assert height_relation['relationDescription'] == '23.0'
+        assert boundary_mark_relation['relationTo']
+        assert boundary_mark_relation['relationType'] == 'crm:P2 has type'
+        assert boundary_mark_relation['relationSystemClass'] == 'type'
         assert rv['names'][0]['alias'] == 'Sûza'
         links = rv['links'][0]
         assert links['type'] == 'closeMatch'
@@ -166,11 +180,16 @@ class Api(ApiTestCase):
         assert 'application/json' in rv.headers.get('Content-Type')
         rv = rv.get_json()['features'][0]
 
-        assert rv['relations'][1]['label'] == 'Height'
-        assert rv['relations'][1]['relationDescription'] == '23.0'
-        assert rv['relations'][0]['relationTo']
-        assert rv['relations'][0]['relationType'] == 'crm:P2_has_type'
-        assert rv['relations'][0]['relationTypeLabel'] == 'hat den Typus'
+        height_relation = next(
+            relation for relation in rv['relations']
+            if relation['label'] == 'Height')
+        boundary_mark_relation = next(
+            relation for relation in rv['relations']
+            if relation['label'] == 'Boundary Mark')
+        assert height_relation['relationDescription'] == '23.0'
+        assert boundary_mark_relation['relationTo']
+        assert boundary_mark_relation['relationType'] == 'crm:P2_has_type'
+        assert boundary_mark_relation['relationTypeLabel'] == 'hat den Typus'
 
         geojson_checklist = [
             '@id', 'systemClass', 'name', 'description', 'begin_earliest',
@@ -209,7 +228,7 @@ class Api(ApiTestCase):
         assert rv['timespan']['end_of_the_end'] == '2019-03-01'
         assert rv['identified_by'][0]['_label'] == 'Sûza'
         assert rv['classified_as'][0]['_label'] == 'Boundary Mark'
-        assert (rv['former_or_current_location']['defined_by'] ==
+        assert (rv['defined_by'] ==
                 'GEOMETRYCOLLECTION (POLYGON ((28.9389559878606 '
                 '41.0290525580955, 28.9409293485759 41.0273124142771, '
                 '28.941969652866 41.0284940983463, 28.9399641177912 '
@@ -227,8 +246,8 @@ class Api(ApiTestCase):
             c.get(url_for('api_04.entity', id_=e.place.id, export='csv')),
             c.get(
                 url_for(
-                    'api_04.query',
-                    entities=e.location.id,
+                'api_04.query',
+                    entities=e.place.id,
                     cidoc_classes='E18',
                     view_classes='artifact',
                     system_classes='person',
@@ -241,8 +260,8 @@ class Api(ApiTestCase):
                 url_for('api_04.entity', id_=e.place.id, export='csvNetwork')),
             c.get(
                 url_for(
-                    'api_04.query',
-                    entities=e.location.id,
+                'api_04.query',
+                    entities=e.place.id,
                     cidoc_classes='E18',
                     view_classes='artifact',
                     system_classes='person',
@@ -347,7 +366,7 @@ class Api(ApiTestCase):
             c.get(
                 url_for(
                     'api_04.query',
-                    entities=e.location.id,
+                    entities=e.place.id,
                     cidoc_classes='E18',
                     view_classes='artifact',
                     sort='desc',
@@ -358,7 +377,7 @@ class Api(ApiTestCase):
             c.get(
                 url_for(
                     'api_04.query',
-                    entities=e.location.id,
+                    entities=e.place.id,
                     cidoc_classes='E18',
                     view_classes='artifact',
                     system_classes='person',
@@ -387,26 +406,26 @@ class Api(ApiTestCase):
         rv = c.get(
             url_for(
                 'api_04.query',
-                entities=e.location.id,
+                entities=e.place.id,
                 cidoc_classes='E18',
                 view_classes='artifact',
                 system_classes='person',
                 limit=0,
                 first=e.actor2.id)).get_json()
-        assert rv['pagination']['entities'] == 10
+        assert rv['pagination']['entities'] == 9
 
         # Test page parameter
         rv = c.get(
             url_for(
                 'api_04.query',
-                entities=e.location.id,
+                entities=e.place.id,
                 cidoc_classes='E18',
                 view_classes='artifact',
                 system_classes='person',
                 limit=1,
                 page=7)).get_json()
         properties = rv['results'][0]['features'][0]['properties']
-        assert properties['title'] == 'Mordor'
+        assert properties['title'] == 'Sam'
         assert len(rv['results']) == 1
 
         rv = c.get(
@@ -420,12 +439,12 @@ class Api(ApiTestCase):
         rv = c.get(
             url_for(
                 'api_04.query',
-                entities=e.location.id,
+                entities=e.place.id,
                 cidoc_classes='E18',
                 view_classes='artifact',
                 system_classes='person',
                 count=True))
-        assert rv.get_json() == 10
+        assert rv.get_json() == 9
 
         rv = c.get(url_for('api_04.geometric_entities', count=True))
         assert rv.get_json() == 6
@@ -435,7 +454,7 @@ class Api(ApiTestCase):
             c.get(
                 url_for(
                     'api_04.query',
-                    entities=e.location.id,
+                    entities=e.place.id,
                     cidoc_classes='E18',
                     view_classes='artifact',
                     system_classes='person',
@@ -443,7 +462,7 @@ class Api(ApiTestCase):
             c.get(
                 url_for(
                     'api_04.query',
-                    entities=e.location.id,
+                    entities=e.place.id,
                     cidoc_classes='E18',
                     view_classes='artifact',
                     system_classes='person',
@@ -460,7 +479,7 @@ class Api(ApiTestCase):
                 format='gpkg'),
             url_for(
                 'api_04.query',
-                entities=e.location.id,
+                entities=e.place.id,
                 cidoc_classes='E18',
                 view_classes='artifact',
                 system_classes='person',
@@ -506,7 +525,7 @@ class Api(ApiTestCase):
         rv = c.get(
             url_for(
                 'api_04.query',
-                entities=e.location.id,
+                entities=e.place.id,
                 cidoc_classes=['E18', 'E53'],
                 view_classes='artifact',
                 system_classes=['person', 'type'],
@@ -665,16 +684,16 @@ class Api(ApiTestCase):
                 "entityDescription": [{
                     "operator": "like",
                     "values": ["FrOdO", "sam"]}]}]),
-            (15, [{
+            (19, [{
                 "relationToID": [{
                     "operator": "equal",
                     "values": [e.place.id]}]}]),
-            (183, [{
+            (177, [{
                 "typeIDWithSubs": [{
                     "operator": "notEqual",
                     "values": [e.boundary_mark.id],
                     "logicalOperator": "and"}]}]),
-            (185, [{
+            (179, [{
                 "typeName": [{
                     "operator": "notEqual",
                     "values": ["Boundary Mark", "Height"],
@@ -806,7 +825,7 @@ class Api(ApiTestCase):
         rv = c.get(
             url_for(
                 'api_04.query',
-                entities=e.location.id,
+                entities=e.place.id,
                 cidoc_classes='E18',
                 view_classes='artifact',
                 system_classes='person',
