@@ -1,3 +1,5 @@
+from http import HTTPStatus
+
 from flask import url_for
 
 from openatlas import app
@@ -9,6 +11,20 @@ class Api(ApiTestCase):
         c = self.client
         self.upload_logo()
 
+        token_rv = c.post(
+            url_for('generate_token'),
+            data={
+                'expiration': 1,
+                'token_name': 'api test token',
+                'user': self.alice_id})
+        token = ''
+        for cookie in token_rv.headers.getlist('Set-Cookie'):
+            for part in cookie.split(';'):
+                if 'jwt_token=' in part:
+                    token = part.replace('jwt_token=', '')
+                    break
+        assert token
+        c.environ_base['HTTP_AUTHORIZATION'] = f'Bearer {token}'
         c.get(url_for('logout'))
 
         e = self.get_api_entities()
@@ -986,7 +1002,14 @@ class Api(ApiTestCase):
         assert 'Entity is not a file' in rv.get_json()['title']
 
         c.get(url_for('logout'))
-        app.config['ALLOWED_IPS'] = []
+        c.environ_base.pop('HTTP_AUTHORIZATION', None)
 
         rv = c.get(url_for('api_04.view_class', class_='place'))
+        assert rv.status_code == HTTPStatus.FORBIDDEN
+        assert 'Access denied' in rv.get_json()['title']
+
+        rv = c.get(
+            url_for('api_04.view_class', class_='place'),
+            headers={'X-Real-IP': '127.0.0.1'})
+        assert rv.status_code == HTTPStatus.FORBIDDEN
         assert 'Access denied' in rv.get_json()['title']

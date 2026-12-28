@@ -12,7 +12,6 @@ Description: :doc:`/api/index`
 
         * A browser used by a logged in user
         * A request is using a :ref:`valid token`
-        * If the IP of the request-computer is on the **IP Whitelist**
 
     * If turned on the API and linked files with a license can be accessed without being logged in. This might be useful if you want to allow other systems to use your data without restrictions.
 

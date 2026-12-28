@@ -70,7 +70,6 @@ class TokenTests(TestBaseCase):
 
         with app.test_request_context():
             app.preprocess_request()
-            app.config['ALLOWED_IPS'] = []
             g.settings['api_public'] = False
             c.get(url_for('logout'))
             for token_ in jwt_token_strings:

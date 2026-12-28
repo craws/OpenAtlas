@@ -987,3 +987,42 @@ class ApiV1(ApiTestCase):
             assert rv.status_code == HTTPStatus.SERVICE_UNAVAILABLE
             assert rv.get_json() == {'status': 'error'}
             assert rv.headers.get('Cache-Control') == 'no-store'
+
+    def test_api_access(self) -> None:
+        c = self.client
+        e = self.get_api_entities()
+
+        rv = c.post(
+            url_for('generate_token'),
+            data={
+                'expiration': 1,
+                'token_name': 'api v1 test token',
+                'user': self.alice_id})
+        token = ''
+        for cookie in rv.headers.getlist('Set-Cookie'):
+            for part in cookie.split(';'):
+                if 'jwt_token=' in part:
+                    token = part.replace('jwt_token=', '')
+                    break
+        assert token
+
+        c.get(url_for('logout'))
+
+        entity_url = url_for('api_v1_lod.get_entity', uuid=e.place.uuid)
+        rv = c.get(entity_url)
+        assert rv.status_code == HTTPStatus.FORBIDDEN
+
+        rv = c.get(entity_url, headers={'X-Real-IP': '127.0.0.1'})
+        assert rv.status_code == HTTPStatus.FORBIDDEN
+
+        rv = c.get(
+            entity_url,
+            headers={'Authorization': f'Bearer {token}'})
+        assert rv.status_code == HTTPStatus.OK
+
+        rv = c.get('/api/1/docs/swagger')
+        assert rv.status_code == HTTPStatus.OK
+
+        rv = c.get(url_for('api_v1_root.health_check'))
+        assert rv.status_code == HTTPStatus.OK
+        assert rv.get_json() == {'status': 'ok'}
