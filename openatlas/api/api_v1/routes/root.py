@@ -6,7 +6,8 @@ from flask_openapi3 import APIBlueprint
 
 from openatlas import app
 from openatlas.api.api_v1.error_handlers import register_error_handlers
-from openatlas.api.api_v1.models.root import ApiIndexResponse, HealthResponse
+from openatlas.api.api_v1.models.root import (
+    ApiIndexResponse, HealthErrorResponse, HealthOkResponse)
 from openatlas.api.api_v1.openapi_tags import system_tag
 from openatlas.api.api_v1.responses.root import (
     health_response, index_response)
@@ -59,7 +60,9 @@ def health_check() -> Response:
     """
     healthy = check_connection(app.config)
     status = HTTPStatus.OK if healthy else HTTPStatus.SERVICE_UNAVAILABLE
-    payload = HealthResponse(status='ok' if healthy else 'error')
+    payload: HealthOkResponse | HealthErrorResponse = (
+        HealthOkResponse(status='ok')
+        if healthy else HealthErrorResponse(status='error'))
     response = make_response(jsonify(payload.model_dump()), status)
     response.headers['Cache-Control'] = 'no-store'
     return response

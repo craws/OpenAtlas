@@ -83,7 +83,7 @@ def before_request() -> Response | None:
     from openatlas.models.settings import get_settings
 
     if (request.path.startswith('/static')
-            or request.path.rstrip('/') == '/api/1/health'
+            or request.endpoint == 'api_v1_root.health_check'
             or (request.method == 'OPTIONS'
                 and request.path.startswith('/api/'))):
         return None  # Avoid overheads for static files, health and preflight

@@ -24,7 +24,13 @@ class ApiIndexResponse(BaseSchema):
         examples=["https://example.org/static/manual/api/index.html"])
 
 
-class HealthResponse(BaseSchema):
-    status: Literal['ok', 'error'] = Field(
-        description="Health status of the backend and database connection.",
-        examples=["ok"])
+class HealthOkResponse(BaseSchema):
+    status: Literal['ok'] = Field(
+        description="Backend and database connection are healthy.",
+        json_schema_extra={'example': 'ok', 'enum': ['ok']})
+
+
+class HealthErrorResponse(BaseSchema):
+    status: Literal['error'] = Field(
+        description="Database connection or query failed.",
+        json_schema_extra={'example': 'error', 'enum': ['error']})
