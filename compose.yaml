@@ -49,7 +49,7 @@ services:
       - openatlas-resized:/var/www/openatlas/files/processed_images/resized
       - openatlas-export:/var/www/openatlas/files/export
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/1/health"]
       interval: 10s
       timeout: 5s
       retries: 20

@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import Field
 
 from openatlas.api.api_v1.models.util import BaseSchema
@@ -20,3 +22,9 @@ class ApiIndexResponse(BaseSchema):
     manual: str = Field(
         description="Full URL to the technical reference manual.",
         examples=["https://example.org/static/manual/api/index.html"])
+
+
+class HealthResponse(BaseSchema):
+    status: Literal['ok', 'error'] = Field(
+        description="Health status of the backend and database connection.",
+        examples=["ok"])

@@ -1,7 +1,7 @@
 API v1 (Beta)
 =============
 
-This section provides a quick-reference index of all 33 endpoints available in
+This section provides a quick-reference index of all 35 endpoints available in
 OpenAtlas API v1, organized by feature area.
 
 .. tip::
@@ -23,6 +23,9 @@ System & Root Endpoints
    * - ``GET``
      - ``/api/1/``
      - API root index with schema and documentation links.
+   * - ``GET``
+     - ``/api/1/health``
+     - Lightweight database health check (no authentication required).
    * - ``GET``
      - ``/api/1/system/info``
      - Frontend configuration (map settings, IIIF status, language).
@@ -293,3 +296,4 @@ HTTP Status Codes
 * ``404 Not Found``: The requested entity, file, or endpoint does not exist.
 * ``422 Unprocessable Entity``: Validation failure on query or path parameters (e.g. invalid date, negative limit, or NUL character in search).
 * ``500 Internal Server Error``: Unexpected database or server error.
+* ``503 Service Unavailable``: Database unavailable (returned by ``/api/1/health``).
