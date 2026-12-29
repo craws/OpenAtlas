@@ -18,11 +18,14 @@ Documentation:
 
 # Demo versions
 
-[Demo](https://demo.openatlas.eu) with data kindly provided by the
-[MEDCON](https://oeaw.academia.edu/MappingMedievalConflict) project (historical).
+Data for the demo versions was kindly provided by the [THANADOS](https://thanados.net/),
+[MEDCON](https://www.oeaw.ac.at/imafo/das-institut/detail/mapping-medieval-conflicts)
+and [DPP](http://dpp.oeaw.ac.at/) projects. Feel free to try them out.
 
-[Development demo](https://demo-dev.openatlas.eu) with data kindly provided by
-the [THANADOS](https://thanados.net/) project (archeological).
+* [Demo](https://demo.openatlas.eu) - the current stable version meant for
+productive systems
+* [Development demo](https://demo-dev.openatlas.eu) - with access to the latest
+features and ongoing developments
 
 # Installation
 

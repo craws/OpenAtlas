@@ -20,7 +20,8 @@ versions = {
             '2907': 'Improved reference system views',
             '2643': 'Import functions for reference systems',
             '2824': 'Unlink entities from annotations',
-            '2874': 'Merge OpenAtlas classes Place and Object location'}}],
+            '2874': 'Merge OpenAtlas classes Place and Object location',
+            '2930': 'API: Lightweight health check endpoint'}}],
     '9.6.0': ['2026-12-01', {
         'feature': {
             '2156': 'Expanded date options',
