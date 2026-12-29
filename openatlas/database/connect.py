@@ -1,5 +1,5 @@
 from flask import g
-from psycopg2 import connect
+from psycopg2 import Error, connect
 from psycopg2.extensions import connection
 
 
@@ -10,6 +10,21 @@ def open_connection(config: dict[str, object]) -> connection:
         password=config['DATABASE_PASS'],
         port=config['DATABASE_PORT'],
         host=config['DATABASE_HOST'])
+
+
+def check_connection(config: dict[str, object]) -> bool:
+    connection_: connection | None = None
+    try:
+        connection_ = open_connection(config)
+        if connection_:
+            with connection_.cursor() as cursor:
+                cursor.execute('SELECT 1;')
+        return True
+    except Error:
+        return False
+    finally:
+        if connection_ and not connection_.closed:
+            connection_.close()
 
 
 def close_connection() -> None:

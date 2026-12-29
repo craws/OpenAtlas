@@ -49,7 +49,7 @@ services:
       - openatlas-export:/var/www/openatlas/files/export
       - openatlas-iiif-tests:/var/www/iipsrv/tests
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/1/health"]
       interval: 10s
       timeout: 5s
       retries: 20

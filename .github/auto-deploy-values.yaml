@@ -31,13 +31,13 @@ ingress:
     enabled: true
     acme: true
 livenessProbe:
-  path: "/"
+  path: "/api/1/health"
   initialDelaySeconds: 15
   timeoutSeconds: 15
   scheme: "HTTP"
   probeType: "httpGet"
 readinessProbe:
-  path: "/"
+  path: "/api/1/health"
   initialDelaySeconds: 5
   timeoutSeconds: 3
   scheme: "HTTP"

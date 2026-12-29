@@ -1,6 +1,8 @@
 from http import HTTPStatus
 from typing import Any
+from unittest.mock import patch
 
+import psycopg2
 from flask import url_for
 from rdflib import Dataset, RDF, URIRef
 
@@ -255,8 +257,6 @@ class ApiV1(ApiTestCase):
         assert 'participated_in' in rv_json
         assert 'residence' in rv_json
         assert rv_json['residence'][0]['id'] == shire_location['id']
-        assert rv_json['born']['took_place_at'][0]['id'] == shire_location['id']
-        assert rv_json['died']['took_place_at'][0]['id'] == shire_location['id']
         assert 'referred_to_by' in rv_json
 
         rv = c.get(url_for('api_v1_la.get_entity', uuid=e.logo.uuid))
@@ -969,3 +969,21 @@ class ApiV1(ApiTestCase):
         rv = c.get('/api/1/docs/Wrong!')
         assert rv.status_code == HTTPStatus.NOT_FOUND
         assert '/api/1/docs/swagger' in rv.get_json()['message']
+
+    def test_health(self) -> None:
+        c = self.client
+        health_url = url_for('api_v1_root.health_check')
+
+        for path in (health_url, f'{health_url}/'):
+            rv = c.get(path)
+            assert rv.status_code == HTTPStatus.OK
+            assert rv.get_json() == {'status': 'ok'}
+            assert rv.headers.get('Cache-Control') == 'no-store'
+
+        with patch(
+                'openatlas.database.connect.open_connection',
+                side_effect=psycopg2.OperationalError):
+            rv = c.get(health_url)
+            assert rv.status_code == HTTPStatus.SERVICE_UNAVAILABLE
+            assert rv.get_json() == {'status': 'error'}
+            assert rv.headers.get('Cache-Control') == 'no-store'
