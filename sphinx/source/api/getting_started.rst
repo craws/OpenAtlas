@@ -14,8 +14,8 @@ access in the application settings:
 2. Navigate to **Admin** -> **Settings** -> **API** (:doc:`/admin/api`).
 3. Toggle **Public** to *On* or *Off*:
 
-   * **Public (Off)**: The API requires authentication via Web Session, JWT
-     Bearer Token, or an IP address on the whitelist.
+   * **Public (Off)**: The API requires authentication via Web Session or JWT
+     Bearer Token.
    * **Public (On)**: The API can be read publicly without credentials. Only
      files marked with an open license and set to publicly shareable will be
      accessible.
@@ -53,11 +53,6 @@ Include the token in the ``Authorization`` header of every request:
 .. code-block:: text
 
    Authorization: Bearer <your-jwt-token>
-
-3. IP Whitelist
-^^^^^^^^^^^^^^^
-If an external server needs access from a static IP address, an administrator
-can add that IP to the ``ALLOWED_IPS`` list in ``instance/production.py``.
 
 CORS (Cross-Origin Browser Access)
 ----------------------------------

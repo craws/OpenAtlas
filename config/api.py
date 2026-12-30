@@ -19,9 +19,6 @@ CORS_ALLOWANCE: str | list[str] = ''
 # Seconds that browsers may cache CORS preflight (OPTIONS) responses
 CORS_MAX_AGE: int = 86400
 
-# List of allowed IPs to access API services
-ALLOWED_IPS: list[str] = ['127.0.0.1']
-
 # ---------------------------------------------------------------------
 # External System Integration
 # ---------------------------------------------------------------------
