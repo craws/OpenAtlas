@@ -10,7 +10,7 @@ from openatlas import app
 from openatlas.display.tab import Tab
 from openatlas.display.util import (
     button, display_info, link, remove_link, required_group)
-from openatlas.display.util2 import is_authorized, manual, uc_first
+from openatlas.display.util2 import is_authorized, manual, sanitize, uc_first
 from openatlas.forms.display import display_form
 from openatlas.forms.field import SubmitField
 from openatlas.models.entity import Entity, Link
@@ -227,8 +227,8 @@ def carbon_update(id_: int) -> str | Response:
         update_carbon(
             entity,
             data={
-                'labId': form.lab_id.data,
-                'specId': form.spec_id.data,
+                'labId': sanitize(form.lab_id.data),
+                'specId': sanitize(form.spec_id.data),
                 'radiocarbonYear': form.radiocarbon_year.data,
                 'range': form.range.data,
                 'timeScale': 'BP'},
