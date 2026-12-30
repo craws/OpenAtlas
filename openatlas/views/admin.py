@@ -105,7 +105,8 @@ def admin_index() -> str:
                 button(
                     f'{_('delete all IIIF files')} '
                     f'({count_files_to_delete()})',
-                    url_for('delete_iiif_files'))])
+                    url_for('delete_iiif_files'),
+                    post=True)])
     if is_authorized('manager'):
         tabs['modules'] = Tab(
             'modules',
@@ -223,7 +224,8 @@ def get_rights_holder_table() -> Table:
                     url_for('rights_holder_delete', id_=holder.id),
                     js=f"return confirm('{uc_first(
                         _('delete %(name)s?',
-                          name=holder.name.replace("'", "")))}?')"))
+                          name=holder.name.replace("'", "")))}?')",
+                    post=True))
         table.rows.append(row)
     return table
 
@@ -356,7 +358,8 @@ def log() -> str:
         button(
             _('delete all logs'),
             url_for('log_delete'),
-            onclick=f"return confirm('{_('delete all logs')}?')")]
+            onclick=f"return confirm('{_('delete all logs')}?')",
+            post=True)]
     return render_template(
         'tabs.html',
         tabs={'log': Tab('log', form=form, table=table, buttons=buttons)},
@@ -366,7 +369,7 @@ def log() -> str:
             _('system log')])
 
 
-@app.route('/log/delete')
+@app.route('/log/delete', methods=['POST'])
 @required_group('admin')
 def log_delete() -> Response:
     g.logger.delete_all_system_logs()

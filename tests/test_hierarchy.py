@@ -77,7 +77,7 @@ class HierarchyTest(TestBaseCase):
             follow_redirects=True)
         assert b'Changes have been saved' in rv.data
 
-        rv = c.get(url_for('delete', id_=type_id), follow_redirects=True)
+        rv = c.post(url_for('delete', id_=type_id), follow_redirects=True)
         assert b'deleted' in rv.data
 
         rv = c.post(
@@ -107,5 +107,5 @@ class HierarchyTest(TestBaseCase):
         rv = c.get(url_for('hierarchy_update', id_=type_.id))
         assert b'Forbidden' in rv.data
 
-        rv = c.get(url_for('hierarchy_delete', id_=type_.id))
+        rv = c.post(url_for('hierarchy_delete', id_=type_.id))
         assert b'Forbidden' in rv.data

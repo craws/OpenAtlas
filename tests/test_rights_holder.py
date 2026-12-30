@@ -85,14 +85,14 @@ class RightsHolderTests(TestBaseCase):
         c.post(
             url_for('login'),
             data={'username': 'Contributor', 'password': 'test'})
-        rv = c.get(url_for('rights_holder_delete', id_=rh_id))
+        rv = c.post(url_for('rights_holder_delete', id_=rh_id))
         assert b'403 - Forbidden' in rv.data
         c.get(url_for('logout'))
 
         c.post(
             url_for('login'),
             data={'username': 'Editor', 'password': 'test'})
-        rv = c.get(
+        rv = c.post(
             url_for('rights_holder_delete', id_=rh_id),
             follow_redirects=True)
         assert b'The entry has been deleted' in rv.data

@@ -47,7 +47,7 @@ class AdminTests(TestBaseCase):
         assert b'info log' in rv.data
         assert b'error log' in rv.data
         assert b'debug log' not in rv.data
-        assert b'Login' not in c.get(url_for('log_delete')).data
+        assert b'Login' not in c.post(url_for('log_delete')).data
 
         rv = c.get(url_for('check_dates'))
         assert b'Congratulations, everything looks fine!' in rv.data
@@ -60,22 +60,22 @@ class AdminTests(TestBaseCase):
         with open(iiif_path, 'w', encoding='utf8') as _:
             pass
 
-        rv = c.get(
+        rv = c.post(
             url_for('file_delete', name=file_),
             follow_redirects=True)
         assert b'Test77.txt was deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('file_delete', name=file_),
             follow_redirects=True)
         assert b'An error occurred when trying to delete' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('file_iiif_delete', filename=file_),
             follow_redirects=True)
         assert b'Test77.txt was deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('file_iiif_delete', filename=file_),
             follow_redirects=True)
         assert b'An error occurred when trying to delete' in rv.data
@@ -114,10 +114,10 @@ class AdminTests(TestBaseCase):
         assert b'Event Horizon' in rv.data
         assert b'Invalid linked entity' in rv.data
 
-        rv = c.get(url_for('delete_link_duplicates'), follow_redirects=True)
+        rv = c.post(url_for('delete_link_duplicates'), follow_redirects=True)
         assert b'Deleted links' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'delete_single_type_duplicate',
                 entity_id=source.id,

@@ -69,12 +69,12 @@ class NoteTest(TestBaseCase):
         rv = c.get(url_for('note_update', id_=note_id))
         assert b'403 - Forbidden' in rv.data
 
-        rv = c.get(url_for('note_delete', id_=note_id))
+        rv = c.post(url_for('note_delete', id_=note_id))
         assert b'403 - Forbidden' in rv.data
 
         c.get(url_for('logout'))
         c.post(
             url_for('login'),
             data={'username': 'Alice', 'password': 'test'})
-        rv = c.get(url_for('note_delete', id_=note_id), follow_redirects=True)
+        rv = c.post(url_for('note_delete', id_=note_id), follow_redirects=True)
         assert b'Note deleted' in rv.data

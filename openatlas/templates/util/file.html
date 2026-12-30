@@ -126,7 +126,7 @@
     <img src="{{ ''|get_logo_url }}" id="logo-preview" alt="Logo" style="max-width:400px;"><br>
     <div class="toolbar" style="margin-top:1em;">
       {% if g.settings.logo_file_id %}
-        {{ _('remove custom logo')|button(url_for('logo_remove'))|safe }}
+        {{ _('remove custom logo')|button(url_for('logo_remove'), post=True)|safe }}
       {% else %}
         {{ _('choose custom logo')|button(url_for('logo'))|safe }}
       {% endif %}

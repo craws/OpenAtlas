@@ -68,11 +68,12 @@
                           {% if not type_.system and type_.name != 'Case study' %}
                             <div class="col-auto">
                               {% if type_.count > 0 or type_.subs %}
-                                {{ _('delete')|button(url_for('hierarchy_delete', id_=type_.id))|safe }}
+                                {{ _('delete')|button(url_for('hierarchy_delete', id_=type_.id), post=True)|safe }}
                               {% else %}
                                 {{ _('delete')|button(
                                   url_for('hierarchy_delete', id_=type_.id),
-                                  onclick="return confirm('" + _('delete')|uc_first + " " + type_.name.replace("'", '').replace('"', '') + "?');")|safe }}
+                                  onclick="return confirm('" + _('delete')|uc_first + " " + type_.name.replace("'", '').replace('"', '') + "?');",
+                                  post=True)|safe }}
                               {% endif %}
                             </div>
                           {% endif %}

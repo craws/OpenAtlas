@@ -1,3 +1,5 @@
+from http import HTTPStatus
+
 from flask import g, url_for
 from flask_jwt_extended import decode_token
 
@@ -12,6 +14,7 @@ class TokenTests(TestBaseCase):
 
         rv = c.get(url_for('api_token'))
         assert b'Token' in rv.data
+        assert b'name="csrf_token"' in rv.data
 
         rv = c.get(url_for('generate_token'))
         assert b'generate' in rv.data
@@ -47,23 +50,52 @@ class TokenTests(TestBaseCase):
             app.preprocess_request()
             tokens = get_tokens(0, 'all', 'all')
 
-        rv = c.get(
+        for endpoint in [
+                url_for('revoke_token', id_=tokens[0]['id']),
+                url_for('authorize_token', id_=tokens[0]['id']),
+                url_for('delete_token', id_=tokens[0]['id']),
+                url_for('delete_revoked_tokens'),
+                url_for('delete_invalid_tokens'),
+                url_for('revoke_all_tokens'),
+                url_for('authorize_all_tokens'),
+                url_for('delete', id_=1),
+                url_for('user_delete', id_=1),
+                url_for('logo_set', id_=1),
+                url_for('logo_remove'),
+                url_for('log_delete'),
+                url_for('link_delete', id_=1, origin_id=1),
+                url_for('note_delete', id_=1)]:
+            assert c.get(endpoint).status_code == HTTPStatus.METHOD_NOT_ALLOWED
+
+        prev_csrf = app.config.get('WTF_CSRF_ENABLED', True)
+        prev_methods = app.config.get('WTF_CSRF_METHODS')
+        app.config['WTF_CSRF_ENABLED'] = True
+        app.config['WTF_CSRF_METHODS'] = ['POST', 'PUT', 'PATCH', 'DELETE']
+        try:
+            rv_csrf = c.post(url_for('revoke_all_tokens'))
+            assert rv_csrf.status_code == HTTPStatus.BAD_REQUEST
+            assert b'CSRF' in rv_csrf.data
+        finally:
+            app.config['WTF_CSRF_ENABLED'] = prev_csrf
+            app.config['WTF_CSRF_METHODS'] = prev_methods
+
+        rv = c.post(
             url_for('revoke_token', id_=tokens[0]['id']),
             follow_redirects=True)
         assert b'Token revoked' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('authorize_token', id_=tokens[0]['id']),
             follow_redirects=True)
         assert b'Token authorized' in rv.data
 
-        rv = c.get(url_for('revoke_all_tokens'), follow_redirects=True)
+        rv = c.post(url_for('revoke_all_tokens'), follow_redirects=True)
         assert b'All tokens revoked' in rv.data
 
-        rv = c.get(url_for('authorize_all_tokens'), follow_redirects=True)
+        rv = c.post(url_for('authorize_all_tokens'), follow_redirects=True)
         assert b'All tokens authorize' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('revoke_token', id_=tokens[0]['id']),
             follow_redirects=True)
         assert b'Token revoked' in rv.data
@@ -87,13 +119,13 @@ class TokenTests(TestBaseCase):
                 url_for('login'),
                 data={'username': 'Alice', 'password': 'test'})
 
-        rv = c.get(url_for('delete_revoked_tokens'), follow_redirects=True)
+        rv = c.post(url_for('delete_revoked_tokens'), follow_redirects=True)
         assert b'Tokens deleted' in rv.data
 
-        rv = c.get(url_for('delete_invalid_tokens'), follow_redirects=True)
+        rv = c.post(url_for('delete_invalid_tokens'), follow_redirects=True)
         assert b'Tokens deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete_token', id_=tokens[-1]['id']),
             follow_redirects=True)
         assert b'Token deleted' in rv.data

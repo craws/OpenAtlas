@@ -242,7 +242,7 @@ def get_table_cell_content(
                     tab_id = relation.name
                 html = remove_link(e.name, item, origin, tab_id)
         case 'set_logo':
-            html = link(_('set'), url_for('logo', id_=e.id))
+            html = link(_('set'), url_for('logo_set', id_=e.id), post=True)
         case 'size':
             html = e.get_file_size()
         case 'system_classes':

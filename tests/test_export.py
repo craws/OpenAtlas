@@ -41,7 +41,7 @@ class ImportTest(ImportTestCase):
                     filename=f'{date_}_export.dump.7z')) as rv:
             assert b'7z' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'delete_export',
                 view='sql',
@@ -49,7 +49,7 @@ class ImportTest(ImportTestCase):
             follow_redirects=True)
         assert b'File deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'delete_export',
                 view='sql',
@@ -57,7 +57,7 @@ class ImportTest(ImportTestCase):
             follow_redirects=True)
         assert b'File deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete_export', view='sql', filename='non_existing'),
             follow_redirects=True)
         assert b'An error occurred when trying to delete the f' in rv.data
@@ -150,7 +150,7 @@ class ImportTest(ImportTestCase):
                     filename=filename)) as rv:
             assert b'PK' in rv.data
 
-        with c.get(
+        with c.post(
                 url_for('delete_export', view='arche', filename=filename),
                 follow_redirects=True) as rv_:
             assert b'File deleted' in rv_.data
@@ -165,7 +165,7 @@ class ImportTest(ImportTestCase):
         with c.get(url_for('rdf_execute'), follow_redirects=True) as rv_:
             assert b'Data was exported' in rv_.data
 
-        with c.get(
+        with c.post(
                 url_for(
                     'delete_export',
                     view='rdf',

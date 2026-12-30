@@ -117,7 +117,7 @@ class SourceTest(TestBaseCase):
         rv = c.get(url_for('orphans'))
         assert b'/annotation/text/relink' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'annotation_text_relink',
                 origin_id=source.id,
@@ -131,7 +131,7 @@ class SourceTest(TestBaseCase):
                 translation_2.id)[0].id
             source.delete_links('P67', ['artifact'])
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'annotation_text_remove_entity',
                 annotation_id=annotation_id,
@@ -139,12 +139,12 @@ class SourceTest(TestBaseCase):
             follow_redirects=True)
         assert b'Entity removed from annotation' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('annotation_text_delete', id_=source.id),
             follow_redirects=True)
         assert b'Annotation deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete', id_=translation_id),
             follow_redirects=True)
         assert b'The entry has been deleted' in rv.data

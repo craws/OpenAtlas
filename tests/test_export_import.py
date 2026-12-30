@@ -361,12 +361,12 @@ class ImportTest(ImportTestCase):
         rv = c.get(url_for('project_view', id_=p_id))
         assert b'London' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('project_delete', id_=p_id),
             follow_redirects=True)
         assert b'Project deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'delete_export',
                 view='sql',
@@ -374,7 +374,7 @@ class ImportTest(ImportTestCase):
             follow_redirects=True)
         assert b'File deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'delete_export',
                 view='sql',
@@ -382,7 +382,7 @@ class ImportTest(ImportTestCase):
             follow_redirects=True)
         assert b'File deleted' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'delete_export',
                 view='sql',

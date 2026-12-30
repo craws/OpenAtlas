@@ -206,7 +206,7 @@ class PlaceTest(TestBaseCase):
             follow_redirects=True)
         assert b'Changes have been saved' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('overlay_remove', id_=overlay_id, place_id=place.id),
             follow_redirects=True)
         assert b'42' in rv.data
@@ -308,7 +308,7 @@ class PlaceTest(TestBaseCase):
         rv = c.get(url_for('view', id_=remains_type.subs[0]))
         assert b'My human remains' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete', id_=human_remains_id),
             follow_redirects=True)
         assert b'The entry has been deleted' in rv.data
@@ -355,7 +355,7 @@ class PlaceTest(TestBaseCase):
         rv = c.get(url_for('carbon', id_=strati_id))
         assert b'VERA' in rv.data
 
-        rv = c.get(url_for('sex_delete', id_=strati_id), follow_redirects=True)
+        rv = c.post(url_for('sex_delete', id_=strati_id), follow_redirects=True)
         assert b'Tools' in rv.data
 
         rv = c.get(url_for('view', id_=feat_id))

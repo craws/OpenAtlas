@@ -63,7 +63,8 @@ def check_links() -> str:
                 'delete_single_type_duplicate',
                 entity_id=row['entity'].id,
                 type_id=type_.id)
-            remove_links.append(f"{link(_('remove'), url)} {type_.name}")
+            remove_links.append(
+                f"{link(_('remove'), url, post=True)} {type_.name}")
         tabs['type'].table.rows.append([
             link(row['entity']),
             row['entity'].class_.label,
@@ -91,7 +92,8 @@ def check_links() -> str:
             tab.buttons.append(
                 button(
                     _('delete link duplicates'),
-                    url_for('delete_link_duplicates')))
+                    url_for('delete_link_duplicates'),
+                    post=True))
     return render_template(
         'tabs.html',
         tabs=tabs,
@@ -101,7 +103,9 @@ def check_links() -> str:
             _('check links')])
 
 
-@app.route('/delete_single_type_duplicate/<int:entity_id>/<int:type_id>')
+@app.route(
+    '/delete_single_type_duplicate/<int:entity_id>/<int:type_id>',
+    methods=['POST'])
 @required_group('contributor')
 def delete_single_type_duplicate(entity_id: int, type_id: int) -> Response:
     g.types[type_id].remove_entity_links(entity_id)
@@ -109,7 +113,7 @@ def delete_single_type_duplicate(entity_id: int, type_id: int) -> Response:
     return redirect(url_for('check_links') + '#tab-type')
 
 
-@app.route('/delete_link_duplicates')
+@app.route('/delete_link_duplicates', methods=['POST'])
 @required_group('contributor')
 def delete_link_duplicates() -> Response:
     count = checks.delete_link_duplicates()
@@ -343,7 +347,8 @@ def check_files(arche: str | None = None) -> str:
             button(
                 _('delete all files'),
                 url_for('file_delete', name='all'),
-                onclick=f"return confirm('{text}')"))
+                onclick=f"return confirm('{text}')",
+                post=True))
     return render_template(
         'tabs.html',
         tabs=tabs,
@@ -355,7 +360,7 @@ def check_files(arche: str | None = None) -> str:
             _('check files')])
 
 
-@app.route('/delete_orphaned_resized_images')
+@app.route('/delete_orphaned_resized_images', methods=['POST'])
 @required_group('admin')
 def delete_orphaned_resized_images() -> Response:
     delete_orphaned_resized()
@@ -380,7 +385,8 @@ def get_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
                 link(
                     _('delete'),
                     url_for('file_delete', name=file.name),
-                    js=f"return confirm('{confirm}')")
+                    js=f"return confirm('{confirm}')",
+                    post=True)
                 if is_authorized('editor') else ''])
     return rows
 
@@ -401,7 +407,8 @@ def get_iiif_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
                 link(
                     _('delete'),
                     url_for('file_iiif_delete', filename=file.name),
-                    js=f"return confirm('{confirm}')")
+                    js=f"return confirm('{confirm}')",
+                    post=True)
                 if is_authorized('editor') else ''])
     return rows
 
@@ -422,21 +429,24 @@ def get_orphaned_image_annotations() -> list[Any]:
                     'annotation_image_relink',
                     origin_id=file.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('relink entity')}?')"),
+                js=f"return confirm('{_('relink entity')}?')",
+                post=True),
             link(
                 _('remove entity'),
                 url_for(
                     'annotation_image_remove_entity',
                     annotation_id=annotation.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('remove entity')}?')"),
+                js=f"return confirm('{_('remove entity')}?')",
+                post=True),
             link(
                 _('delete annotation'),
                 url_for(
                     'annotation_image_delete',
                     id_=annotation.id,
                     origin='orphan'),
-                js=f"return confirm('{_('delete annotation')}?')")])
+                js=f"return confirm('{_('delete annotation')}?')",
+                post=True)])
     return rows
 
 
@@ -456,16 +466,19 @@ def get_orphaned_text_annotations() -> list[Any]:
                     'annotation_text_relink',
                     origin_id=annotation.source_root or source.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('relink entity')}?')"),
+                js=f"return confirm('{_('relink entity')}?')",
+                post=True),
             link(
                 _('remove entity'),
                 url_for(
                     'annotation_text_remove_entity',
                     annotation_id=annotation.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('remove entity')}?')"),
+                js=f"return confirm('{_('remove entity')}?')",
+                post=True),
             link(
                 _('delete annotation'),
                 url_for('annotation_text_delete', id_=source.id),
-                js=f"return confirm('{_('delete annotation')}?')")])
+                js=f"return confirm('{_('delete annotation')}?')",
+                post=True)])
     return rows

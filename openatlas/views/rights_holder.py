@@ -55,7 +55,8 @@ def rights_holder_view(id_: int) -> str | Response:
                 onclick=f"return confirm('{
                     uc_first(_(
                         'delete %(name)s?',
-                        name=rights_holder.name.replace("'", "")))}?')"))
+                        name=rights_holder.name.replace("'", "")))}?')",
+                post=True))
     content = \
         f'<h1>{rights_holder.name}</h1>' + \
         display_info({_('class'): uc_first(rights_holder.class_)}) + \
@@ -169,7 +170,7 @@ def rights_holder_update(
             f'{uc_first(_('edit'))}'])
 
 
-@app.route('/rights_holder_delete/<int:id_>', methods=['GET', 'POST'])
+@app.route('/rights_holder_delete/<int:id_>', methods=['POST'])
 @required_group('editor')
 def rights_holder_delete(id_: int) -> str | Response:
     RightsHolder.rights_holder_delete(id_)

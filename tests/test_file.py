@@ -87,7 +87,7 @@ class FileTest(TestBaseCase):
             follow_redirects=True)
         assert b'page' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete_iiif_file', id_=iiif_id),
             follow_redirects=True)
         assert b'IIIF file deleted' in rv.data
@@ -95,7 +95,7 @@ class FileTest(TestBaseCase):
         rv = c.get(url_for('convert_iiif_files'), follow_redirects=True)
         assert b'All image files are converted' in rv.data
 
-        rv = c.get(url_for('delete_iiif_files'), follow_redirects=True)
+        rv = c.post(url_for('delete_iiif_files'), follow_redirects=True)
         assert b'IIIF files are deleted' in rv.data
 
         filename = f'{iiif_id}.png'
@@ -108,13 +108,13 @@ class FileTest(TestBaseCase):
         rv = c.get(url_for('logo'))
         assert b'OpenAtlas logo' in rv.data
 
-        rv = c.get(url_for('logo', id_=iiif_id), follow_redirects=True)
+        rv = c.post(url_for('logo_set', id_=iiif_id), follow_redirects=True)
         assert b'Remove custom logo' in rv.data
 
-        rv = c.get(url_for('logo', id_=iiif_id), follow_redirects=True)
+        rv = c.post(url_for('logo_set', id_=iiif_id), follow_redirects=True)
         assert rv.status_code == HTTPStatus.IM_A_TEAPOT
 
-        rv = c.get(
+        rv = c.post(
             url_for('logo_remove', action='remove_logo'),
             follow_redirects=True)
         assert b'Logo' in rv.data
@@ -290,7 +290,7 @@ class FileTest(TestBaseCase):
         rv = c.get(url_for('orphans'))
         assert b'File keeper' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'annotation_image_relink',
                 origin_id=iiif_id,
@@ -302,7 +302,7 @@ class FileTest(TestBaseCase):
             app.preprocess_request()
             iiif_file.delete_links('P67', classes=['file', 'place'])
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'annotation_image_remove_entity',
                 annotation_id=1,
@@ -316,7 +316,7 @@ class FileTest(TestBaseCase):
             follow_redirects=True)
         assert b'A boring annotation' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('annotation_image_delete', id_=1),
             follow_redirects=True)
         assert b'Annotation deleted' in rv.data
@@ -332,7 +332,7 @@ class FileTest(TestBaseCase):
             app.preprocess_request()
             iiif_file.delete_links('P67', classes=['file', 'place'])
 
-        rv = c.get(
+        rv = c.post(
             url_for('annotation_image_delete', id_=2, origin='orphan'),
             follow_redirects=True)
         assert b'Annotation deleted' in rv.data
@@ -342,5 +342,5 @@ class FileTest(TestBaseCase):
             files = Entity.get_by_class('file')
 
         for file in files:
-            rv = c.get(url_for('delete', id_=file.id), follow_redirects=True)
+            rv = c.post(url_for('delete', id_=file.id), follow_redirects=True)
             assert b'The entry has been deleted' in rv.data

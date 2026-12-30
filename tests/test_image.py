@@ -61,7 +61,7 @@ class ImageTest(TestBaseCase):
             follow_redirects=True)
         assert b'Remove' in rv.data
 
-        rv = c.get(url_for('delete', id_=files[0].id), follow_redirects=True)
+        rv = c.post(url_for('delete', id_=files[0].id), follow_redirects=True)
         assert b'The entry has been deleted' in rv.data
 
         with app.test_request_context():
@@ -132,7 +132,7 @@ class ImageTest(TestBaseCase):
         rv = c.get(url_for('resize_images'), follow_redirects=True)
         assert b'Images were created' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete_orphaned_resized_images'),
             follow_redirects=True)
         assert b'Resized orphaned images were deleted' in rv.data
@@ -142,5 +142,5 @@ class ImageTest(TestBaseCase):
             files = Entity.get_by_class('file')
 
         for file in files:
-            rv = c.get(url_for('delete', id_=file.id), follow_redirects=True)
+            rv = c.post(url_for('delete', id_=file.id), follow_redirects=True)
             assert b'The entry has been deleted' in rv.data

@@ -65,22 +65,26 @@ def api_token(user_id: int = 0) -> str | Response:
         button(
             _('revoke all tokens'),
             url_for('revoke_all_tokens'),
-            onclick=f"return confirm('{_('revoke all tokens')}?')"))
+            onclick=f"return confirm('{_('revoke all tokens')}?')",
+            post=True))
     tabs['token'].buttons.append(
         button(
             _('authorize all tokens'),
             url_for('authorize_all_tokens'),
-            onclick=f"return confirm('{_('authorize all tokens')}?')"))
+            onclick=f"return confirm('{_('authorize all tokens')}?')",
+            post=True))
     tabs['token'].buttons.append(
         button(
             _('delete revoked tokens'),
             url_for('delete_revoked_tokens'),
-            onclick=f"return confirm('{_('delete all revoked tokens')}?')"))
+            onclick=f"return confirm('{_('delete all revoked tokens')}?')",
+            post=True))
     tabs['token'].buttons.append(
         button(
             _('delete invalid tokens'),
             url_for('delete_invalid_tokens'),
-            onclick=f"return confirm('{_('delete all invalid tokens')}?')"))
+            onclick=f"return confirm('{_('delete all invalid tokens')}?')",
+            post=True))
     token_table = Table([
         _('valid'),
         _('name'),
@@ -94,14 +98,17 @@ def api_token(user_id: int = 0) -> str | Response:
         delete_link = link(
             _('delete'),
             url_for('delete_token', id_=token['id']),
-            js=f"return confirm('{_('delete')}?')")
+            js=f"return confirm('{_('delete')}?')",
+            post=True)
         revoke_link = link(
             _('revoke'),
-            url_for('revoke_token', id_=token['id']))
+            url_for('revoke_token', id_=token['id']),
+            post=True)
         if token['revoked']:
             revoke_link = link(
                 _('authorize'),
-                url_for('authorize_token', id_=token['id']))
+                url_for('authorize_token', id_=token['id']),
+                post=True)
         user = User.get_by_id_without_bookmarks(token['user_id'])
         token_table.rows.append([
             get_token_valid_column(token, user),
@@ -174,7 +181,7 @@ def generate_token() -> str | Response:
             _('generate')])
 
 
-@app.route('/admin/api_token/revoke_token/<int:id_>')
+@app.route('/admin/api_token/revoke_token/<int:id_>', methods=['POST'])
 @required_group('admin')
 def revoke_token(id_: int) -> str | Response:
     Token.revoke_jwt_token(id_)
@@ -182,7 +189,7 @@ def revoke_token(id_: int) -> str | Response:
     return redirect(f"{url_for('api_token')}")
 
 
-@app.route('/admin/api_token/authorize_token/<int:id_>')
+@app.route('/admin/api_token/authorize_token/<int:id_>', methods=['POST'])
 @required_group('admin')
 def authorize_token(id_: int) -> str | Response:
     Token.authorize_jwt_token(id_)
@@ -190,7 +197,7 @@ def authorize_token(id_: int) -> str | Response:
     return redirect(f"{url_for('api_token')}")
 
 
-@app.route('/admin/api_token/delete_token/<int:id_>')
+@app.route('/admin/api_token/delete_token/<int:id_>', methods=['POST'])
 @required_group('admin')
 def delete_token(id_: int) -> str | Response:
     Token.delete_token(id_)
@@ -198,7 +205,7 @@ def delete_token(id_: int) -> str | Response:
     return redirect(f"{url_for('api_token')}")
 
 
-@app.route('/admin/api_token/delete_revoked_tokens/')
+@app.route('/admin/api_token/delete_revoked_tokens/', methods=['POST'])
 @required_group('admin')
 def delete_revoked_tokens() -> str | Response:
     Token.delete_all_revoked_tokens()
@@ -206,7 +213,7 @@ def delete_revoked_tokens() -> str | Response:
     return redirect(f"{url_for('api_token')}")
 
 
-@app.route('/admin/api_token/delete_invalid_tokens/')
+@app.route('/admin/api_token/delete_invalid_tokens/', methods=['POST'])
 @required_group('admin')
 def delete_invalid_tokens() -> str | Response:
     Token.delete_invalid_tokens()
@@ -214,7 +221,7 @@ def delete_invalid_tokens() -> str | Response:
     return redirect(f"{url_for('api_token')}")
 
 
-@app.route('/admin/api_token/revoke_all_tokens/')
+@app.route('/admin/api_token/revoke_all_tokens/', methods=['POST'])
 @required_group('admin')
 def revoke_all_tokens() -> str | Response:
     Token.revoke_all_tokens()
@@ -222,7 +229,7 @@ def revoke_all_tokens() -> str | Response:
     return redirect(f"{url_for('api_token')}")
 
 
-@app.route('/admin/api_token/authorize_all_tokens/')
+@app.route('/admin/api_token/authorize_all_tokens/', methods=['POST'])
 @required_group('admin')
 def authorize_all_tokens() -> str | Response:
     Token.authorize_all_tokens()

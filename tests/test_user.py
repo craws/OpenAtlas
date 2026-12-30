@@ -58,7 +58,7 @@ class UserTests(TestBaseCase):
         rv = c.post(url_for('user_update', id_=1234), data=data)
         assert b'404' in rv.data
 
-        rv = c.get(url_for('user_delete', id_=user_id), follow_redirects=True)
+        rv = c.post(url_for('user_delete', id_=user_id), follow_redirects=True)
         assert b'User deleted' in rv.data
 
         rv = c.post(
@@ -72,7 +72,7 @@ class UserTests(TestBaseCase):
             data={'limit': 100, 'user': 0, 'action': 'all'})
         assert b'Activity' in rv.data
 
-        rv = c.get(url_for('user_delete', id_=self.alice_id))
+        rv = c.post(url_for('user_delete', id_=self.alice_id))
         assert b'403 - Forbidden' in rv.data
 
         with app.test_request_context():
@@ -103,14 +103,14 @@ class UserTests(TestBaseCase):
         c.post(
             url_for('login'),
             data={'username': 'Editor', 'password': 'test'})
-        rv = c.get(url_for('user_delete', id_=person.id))
+        rv = c.post(url_for('user_delete', id_=person.id))
         assert b'403 - Forbidden' in rv.data
 
         rv = c.post(url_for('insert', class_='reference_system'))
         assert b'403 - Forbidden' in rv.data
 
         wikidata = get_reference_system_by_name_safe('wikidata')
-        rv = c.get(url_for('delete', id_=wikidata.id))
+        rv = c.post(url_for('delete', id_=wikidata.id))
         assert b'403 - Forbidden' in rv.data
 
         c.get(url_for('logout'))
@@ -127,7 +127,7 @@ class UserTests(TestBaseCase):
         c.post(
             url_for('login'),
             data={'username': 'Contributor', 'password': 'test'})
-        rv = c.get(url_for('delete', id_=person.id))
+        rv = c.post(url_for('delete', id_=person.id))
         assert b'403 - Forbidden' in rv.data
 
         rv = c.get(url_for('update', id_=person.id))

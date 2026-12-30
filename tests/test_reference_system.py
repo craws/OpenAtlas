@@ -241,7 +241,7 @@ class ReferenceSystemTest(TestBaseCase):
         rv = c.get(url_for('insert', class_='place'))
         assert b'reference-system-switch' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete', id_=system_id), follow_redirects=True)
         assert b'403 - Forbidden' in rv.data
 
@@ -253,7 +253,7 @@ class ReferenceSystemTest(TestBaseCase):
             follow_redirects=True)
         assert b'Changes have been saved' in rv.data
 
-        rv = c.get(url_for('delete', id_=system_id), follow_redirects=True)
+        rv = c.post(url_for('delete', id_=system_id), follow_redirects=True)
         assert b'The entry has been deleted' in rv.data
 
         rv = c.get(url_for('update', id_=geonames.id))
@@ -286,7 +286,7 @@ class ReferenceSystemTest(TestBaseCase):
             follow_redirects=True)
         assert b'A transaction error occurred' in rv.data
 
-        rv = c.get(url_for('delete', id_=geonames.id))
+        rv = c.post(url_for('delete', id_=geonames.id))
         assert b'403 - Forbidden' in rv.data
 
         rv = c.get(

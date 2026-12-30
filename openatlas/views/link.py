@@ -16,7 +16,7 @@ from openatlas.forms.form import link_detail_form, link_form, link_update_form
 from openatlas.models.entity import Entity, Link
 
 
-@app.route('/link/delete/<int:id_>/<int:origin_id>', methods=['GET', 'POST'])
+@app.route('/link/delete/<int:id_>/<int:origin_id>', methods=['POST'])
 @required_group('contributor')
 def link_delete(id_: int, origin_id: int) -> Response:
     Link.delete_(id_)

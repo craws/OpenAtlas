@@ -172,7 +172,8 @@ def user_view(id_: int) -> str:
                     _('delete'),
                     f'{url_for('user_delete', id_=user.id)}#tab-user',
                     onclick=""
-                    f"return confirm('{_('delete %(name)s?', name=name)}')"))
+                    f"return confirm('{_('delete %(name)s?', name=name)}')",
+                    post=True))
     return render_template(
         'tabs.html',
         tabs={
@@ -186,7 +187,7 @@ def user_view(id_: int) -> str:
             user.username])
 
 
-@app.route('/user/delete/<int:id_>')
+@app.route('/user/delete/<int:id_>', methods=['POST'])
 @required_group('manager')
 def user_delete(id_: int) -> Response:
     user = User.get_by_id(id_)

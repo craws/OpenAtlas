@@ -118,7 +118,7 @@ def remove_class(id_: int, name: str) -> Response:
     return redirect(url_for('hierarchy_update', id_=id_))
 
 
-@app.route('/hierarchy/delete/<int:id_>', methods=['GET', 'POST'])
+@app.route('/hierarchy/delete/<int:id_>', methods=['POST'])
 @required_group('manager')
 def hierarchy_delete(id_: int) -> Response:
     hierarchy = g.types[id_]

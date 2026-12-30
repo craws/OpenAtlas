@@ -91,7 +91,8 @@ def sex(id_: int) -> str | Response:
             buttons.append(button(
                 _('delete'),
                 url_for('sex_delete', id_=id_),
-                onclick=f"return confirm('{_('delete')}?')"))
+                onclick=f"return confirm('{_('delete')}?')",
+                post=True))
     data = []
     for item in types:
         type_ = g.types[item['id']]
@@ -118,7 +119,7 @@ def sex(id_: int) -> str | Response:
             _('sex estimation')])
 
 
-@app.route('/tools/sex/delete/<int:id_>')
+@app.route('/tools/sex/delete/<int:id_>', methods=['POST'])
 @required_group('contributor')
 def sex_delete(id_: int) -> Response:
     for dict_ in get_sex_types(id_):

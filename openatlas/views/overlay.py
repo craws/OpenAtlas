@@ -142,7 +142,8 @@ def overlay_update(place_id: int, overlay_id: int) -> str | Response:
             button(
                 _('remove'),
                 url_for('overlay_remove', id_=overlay.id, place_id=place.id),
-                onclick=f"return confirm('{_('remove')}?');")],
+                onclick=f"return confirm('{_('remove')}?');",
+                post=True)],
         crumbs=[
             link(place, index=True),
             place,
@@ -150,7 +151,7 @@ def overlay_update(place_id: int, overlay_id: int) -> str | Response:
             _('update overlay')])
 
 
-@app.route('/overlay/remove/<int:id_>/<int:place_id>')
+@app.route('/overlay/remove/<int:id_>/<int:place_id>', methods=['POST'])
 @required_group('editor')
 def overlay_remove(id_: int, place_id: int) -> Response:
     Overlay.remove(id_)

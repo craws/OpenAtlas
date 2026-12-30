@@ -71,7 +71,8 @@ def annotation_image_insert(id_: int) -> str | Response:
                 delete = link(
                     _('delete'),
                     url_for('annotation_image_delete', id_=annotation.id),
-                    js=f"return confirm('{_('delete annotation')}?')")
+                    js=f"return confirm('{_('delete annotation')}?')",
+                    post=True)
             rows.append([
                 format_date(annotation.created),
                 annotation.text,
@@ -121,8 +122,8 @@ def annotation_image_update(id_: int) -> str | Response:
             _('annotate')])
 
 
-@app.route('/annotation/image/delete/<int:id_>')
-@app.route('/annotation/image/delete/<int:id_>/<origin>')
+@app.route('/annotation/image/delete/<int:id_>', methods=['POST'])
+@app.route('/annotation/image/delete/<int:id_>/<origin>', methods=['POST'])
 @required_group('contributor')
 def annotation_image_delete(
         id_: int,
@@ -136,7 +137,7 @@ def annotation_image_delete(
         url_for('annotation_image_insert', id_=annotation.image_id))
 
 
-@app.route('/annotation/text/delete/<int:id_>')
+@app.route('/annotation/text/delete/<int:id_>', methods=['POST'])
 @required_group('editor')
 def annotation_text_delete(id_: int) -> Response:
     AnnotationText.delete_annotations_text(id_)
@@ -144,7 +145,9 @@ def annotation_text_delete(id_: int) -> Response:
     return redirect(f"{url_for('orphans')}#tab-orphaned-annotations")
 
 
-@app.route('/annotation/image/relink/<int:origin_id>/<int:entity_id>')
+@app.route(
+    '/annotation/image/relink/<int:origin_id>/<int:entity_id>',
+    methods=['POST'])
 @required_group('editor')
 def annotation_image_relink(origin_id: int, entity_id: int) -> Response:
     image = Entity.get_by_id(origin_id)
@@ -153,7 +156,9 @@ def annotation_image_relink(origin_id: int, entity_id: int) -> Response:
     return redirect(f'{url_for('orphans')}#tab-orphaned-annotations')
 
 
-@app.route('/annotation/text/relink/<int:origin_id>/<int:entity_id>')
+@app.route(
+    '/annotation/text/relink/<int:origin_id>/<int:entity_id>',
+    methods=['POST'])
 @required_group('editor')
 def annotation_text_relink(origin_id: int, entity_id: int) -> Response:
     source = Entity.get_by_id(origin_id)
@@ -162,7 +167,9 @@ def annotation_text_relink(origin_id: int, entity_id: int) -> Response:
     return redirect(f'{url_for('orphans')}#tab-orphaned-annotations')
 
 
-@app.route('/annotation/image/remove/<int:annotation_id>/<int:entity_id>')
+@app.route(
+    '/annotation/image/remove/<int:annotation_id>/<int:entity_id>',
+    methods=['POST'])
 @required_group('editor')
 def annotation_image_remove_entity(
         annotation_id: int,
@@ -172,7 +179,9 @@ def annotation_image_remove_entity(
     return redirect(f"{url_for('orphans')}#tab-orphaned-annotations")
 
 
-@app.route('/annotation/text/remove/<int:annotation_id>/<int:entity_id>')
+@app.route(
+    '/annotation/text/remove/<int:annotation_id>/<int:entity_id>',
+    methods=['POST'])
 @required_group('editor')
 def annotation_text_remove_entity(
         annotation_id: int,

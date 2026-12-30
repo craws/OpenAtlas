@@ -36,7 +36,8 @@ def note_view(id_: int) -> str:
     if note['user_id'] == current_user.id:
         buttons += [
             button(_('edit'), url_for('note_update', id_=note['id'])),
-            button(_('delete'), url_for('note_delete', id_=note['id']))]
+            button(_('delete'), url_for('note_delete', id_=note['id']),
+                   post=True)]
     elif is_authorized('manager'):
         buttons += [
             button(
@@ -107,7 +108,7 @@ def note_update(id_: int) -> str | Response:
         crumbs=[link(entity, index=True), entity, _('edit note')])
 
 
-@app.route('/note/delete/<int:id_>', methods=['GET', 'POST'])
+@app.route('/note/delete/<int:id_>', methods=['POST'])
 @required_group('contributor')
 def note_delete(id_: int) -> Response:
     note = User.get_note_by_id(id_)

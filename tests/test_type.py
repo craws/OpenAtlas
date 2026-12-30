@@ -144,7 +144,7 @@ class TypeTest(TestBaseCase):
         rv = c.get(url_for('show_untyped_entities', id_=admin_unit.id))
         assert b'Home' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete', id_=relation_type.id),
             follow_redirects=True)
         assert b'Forbidden' in rv.data
@@ -174,7 +174,7 @@ class TypeTest(TestBaseCase):
         rv = c.get(url_for('show_multiple_linked_entities', id_=place_type.id))
         assert b'Home' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('hierarchy_delete', id_=sex.id),
             follow_redirects=True)
         assert b'Warning' in rv.data
@@ -183,7 +183,7 @@ class TypeTest(TestBaseCase):
             app.preprocess_request()
             actor.link('P74', place, type_id=relation_type.subs[0])
 
-        rv = c.get(
+        rv = c.post(
             url_for('delete', id_=relation_type.subs[0]),
             follow_redirects=True)
         assert b'Warning' in rv.data

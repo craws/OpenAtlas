@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from flask import (
     abort, flash, g, render_template, request, send_from_directory, url_for)
@@ -113,7 +113,7 @@ def convert() -> None:
     flash(_('all image files are converted'))
 
 
-@app.route('/delete_iiif_file/<int:id_>')
+@app.route('/delete_iiif_file/<int:id_>', methods=['POST'])
 @required_group('admin')
 def delete_iiif_file(id_: int) -> Response:
     delete_iiif_image(id_)
@@ -121,7 +121,7 @@ def delete_iiif_file(id_: int) -> Response:
     return redirect(url_for('view', id_=id_))
 
 
-@app.route('/delete_iiif_files')
+@app.route('/delete_iiif_files', methods=['POST'])
 @required_group('admin')
 def delete_iiif_files() -> Response:
     delete_all_iiif_files()
@@ -139,15 +139,11 @@ def delete_all_iiif_files() -> None:
     flash(_('all IIIF files are deleted'))
 
 
-@app.route('/logo/')
-@app.route('/logo/<int:id_>')
+@app.route('/logo/', methods=['GET'])
 @required_group('manager')
-def logo(id_: Optional[int] = None) -> str | Response:
+def logo() -> str:
     if g.settings['logo_file_id']:
         abort(418)
-    if id_:
-        set_logo(id_)
-        return redirect(f"{url_for('admin_index')}#tab-file")
     table = entity_table(
         Entity.get_display_files(),
         columns=['set_logo'] + g.class_groups['file']['table_columns'],
@@ -159,14 +155,23 @@ def logo(id_: Optional[int] = None) -> str | Response:
         crumbs=[[_('admin'), f'{url_for('admin_index')}#tab-file'], _('logo')])
 
 
-@app.route('/logo/remove')
+@app.route('/logo/<int:id_>', methods=['POST'])
+@required_group('manager')
+def logo_set(id_: int) -> Response:
+    if g.settings['logo_file_id']:
+        abort(418)
+    set_logo(id_)
+    return redirect(f"{url_for('admin_index')}#tab-file")
+
+
+@app.route('/logo/remove', methods=['POST'])
 @required_group('manager')
 def logo_remove() -> Response:
     set_logo()
     return redirect(f"{url_for('admin_index')}#tab-file")
 
 
-@app.route('/file/delete/<name>')
+@app.route('/file/delete/<name>', methods=['POST'])
 @required_group('editor')
 def file_delete(name: str) -> Response:
     if name != 'all':  # Delete one file
@@ -196,7 +201,7 @@ def file_delete(name: str) -> Response:
         f'{url_for('check_files')}#tab-orphaned-files')  # pragma: no cover
 
 
-@app.route('/file/iiif/delete/<filename>')
+@app.route('/file/iiif/delete/<filename>', methods=['POST'])
 @required_group('editor')
 def file_iiif_delete(filename: str) -> Response:
     try:

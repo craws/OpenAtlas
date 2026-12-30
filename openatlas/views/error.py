@@ -2,6 +2,8 @@ from datetime import datetime
 from typing import Any
 
 from flask import g, jsonify, render_template, request
+from flask_wtf.csrf import CSRFError
+from markupsafe import escape
 
 from openatlas import app
 from openatlas.api.api_v04.resources.error import (
@@ -13,6 +15,17 @@ from openatlas.api.api_v04.resources.error import (
     LogicalOperatorError, NoLicenseError, NoSearchStringError, NotAPlaceError,
     NotATypeError, NotPublicError, OperatorError, OperatorNotSupported,
     QueryEmptyError, UrlNotValid, ValueNotIntegerError)
+
+
+@app.errorhandler(CSRFError)
+def csrf_error(e: CSRFError) -> tuple[str, int]:
+    msg = escape(e.description or 'CSRF validation failed.')
+    return (
+        '<!doctype html><html lang="en"><head>'
+        '<title>400 Bad Request</title></head><body>'
+        f'<h1>400 - Bad Request</h1><p>{msg}</p>'
+        '<p><a href="/">Back to main page</a></p></body></html>',
+        400)
 
 
 @app.errorhandler(400)

@@ -183,7 +183,8 @@ def project_view(id_: int) -> str:
                 onclick="return confirm('" +
                         _('delete %(name)s?',
                           name=project.name.replace("'", "")) +
-                        "')")])
+                        "')",
+                post=True)])
         content += '<p>' + uc_first(_('new import')) + ':</p>'
         buttons = []
         for class_ in \
@@ -243,7 +244,7 @@ def project_update(id_: int) -> str | Response:
             _('edit')])
 
 
-@app.route('/import/project/delete/<int:id_>')
+@app.route('/import/project/delete/<int:id_>', methods=['POST'])
 @required_group('manager')
 def project_delete(id_: int) -> Response:
     Project.delete(id_)

@@ -365,7 +365,8 @@ class Display:
                 url_for('delete', id_=self.entity.id),
                 onclick=f"return confirm('{msg}')",
                 icon_name='fa-trash',
-                variant='danger'))
+                variant='danger',
+                post=True))
 
     def add_button_update(self) -> None:
         if not is_authorized(self.entity.class_.write_access) \

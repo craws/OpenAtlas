@@ -35,7 +35,7 @@ def download_export(view: str, filename: str) -> Response:
         as_attachment=True)
 
 
-@app.route('/delete_export/<view>/<filename>')
+@app.route('/delete_export/<view>/<filename>', methods=['POST'])
 @required_group('admin')
 def delete_export(view: str, filename: str) -> Response:
     try:
@@ -199,6 +199,7 @@ def build_export_table(view: str) -> Table:
                 link(
                     _('delete'),
                     url_for('delete_export', view=view, filename=file.name),
-                    js=f"return confirm('{confirm}')"))
+                    js=f"return confirm('{confirm}')",
+                    post=True))
         table.rows.append(data)
     return table

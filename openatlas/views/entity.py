@@ -149,7 +149,7 @@ def update(id_: int, copy: Optional[str] = None) -> str | Response:
         [entity, _('copy') if copy else _('edit')])
 
 
-@app.route('/delete/<int:id_>')
+@app.route('/delete/<int:id_>', methods=['POST'])
 @required_group('contributor')
 def delete(id_: int) -> Response:
     entity = Entity.get_by_id(id_)

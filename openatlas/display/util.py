@@ -12,6 +12,7 @@ from typing import Any, Optional
 from flask import flash, g, render_template, request, url_for
 from flask_babel import LazyString, gettext as _
 from flask_login import current_user
+from flask_wtf.csrf import generate_csrf
 from jinja2 import pass_context
 from werkzeug.exceptions import abort
 from werkzeug.utils import redirect
@@ -43,7 +44,8 @@ def remove_link(
     return link(
         _('remove'),
         f'{url}#tab-{tab.replace('_', '-')}' if tab else url,
-        js=f"return confirm('{confirm}')")
+        js=f"return confirm('{confirm}')",
+        post=True)
 
 
 def edit_link(url: str) -> str:
@@ -317,7 +319,8 @@ def profile_image(
             if is_authorized('admin'):
                 html += ('<br>' + link(
                     _('delete IIIF'),
-                    url_for('delete_iiif_file', id_=file_id)))
+                    url_for('delete_iiif_file', id_=file_id),
+                    post=True))
         else:
             html += button_bar([
                 button(
@@ -449,6 +452,18 @@ def get_logo_url(_context: str, _unneeded_var: str) -> str:
     return "/static/images/layout/logo.png"
 
 
+def post_form(
+        url: str,
+        inner_html: str,
+        js: Optional[str] = None) -> str:
+    onsubmit = f' onsubmit="{js}"' if js else ''
+    return (
+        f'<form method="post" action="{url}" class="d-inline"{onsubmit}>'
+        f'<input type="hidden" name="csrf_token" '
+        f'value="{generate_csrf()}">'
+        f'{inner_html}</form>')
+
+
 @app.template_filter()
 def link(
         object_: Any,
@@ -458,15 +473,26 @@ def link(
         js: Optional[str] = None,
         external: bool = False,
         icon: Optional[str] = None,
-        index: bool = False) -> str:
+        index: bool = False,
+        *,
+        post: bool = False) -> str:
     html = ''
     if isinstance(object_, (str, LazyString)):
-        js = f' onclick="{js}"' if js else ''
-        ext = ' target="_blank" rel="noopener noreferrer"' if external else ''
         if uc_first_ and not str(object_).startswith('http'):
             object_ = uc_first(object_)
-        class_ = f' class="{class_.strip()}"' if class_ else ''
         icon_ = f'<i class="ms-2 fas {icon}"></i>' if icon else ''
+        if post and url:
+            btn_class = (
+                'btn btn-link p-0 border-0 align-baseline '
+                f'{(class_ or "").strip()}').strip()
+            return post_form(
+                url,
+                f'<button type="submit" class="{btn_class}">'
+                f'{object_}{icon_}</button>',
+                js)
+        js = f' onclick="{js}"' if js else ''
+        ext = ' target="_blank" rel="noopener noreferrer"' if external else ''
+        class_ = f' class="{class_.strip()}"' if class_ else ''
         html = f'<a href="{url}"{class_}{js}{ext}>{object_}{icon_}</a>'
     elif isinstance(object_, Entity) and index:
         html = link(
@@ -521,7 +547,9 @@ def button(
         tooltip_text: Optional[str] = None,
         variant: Optional[str] = None,
         icon_name: Optional[str] = None,
-        css_class: Optional[str] = '') -> str:
+        css_class: Optional[str] = '',
+        *,
+        post: bool = False) -> str:
     tag = 'a' if url else 'span'
     css = variant or ('secondary' if id_ in ['date-switcher'] else 'primary')
     if url and '/insert' in url and label != _('link'):
@@ -534,11 +562,18 @@ def button(
     icon_ = ''
     if icon_name:
         icon_ = f'<i class="fas {icon_name} ms-2"></i>'
+    btn_id = f' id="{id_}"' if id_ else ''
+    btn_class = f"{app.config['CSS']['button'][css]} {css_class}"
+    if post and url:
+        btn = (
+            f'<button type="submit"{btn_id} class="{btn_class}" '
+            f'{tooltip_}>{uc_first(label)}{icon_}</button>')
+        return post_form(url, btn, onclick)
     return f"""
         <{tag}
             {f'href="{url}"' if url else ''}
-            {f'id="{id_}"' if id_ else ''}
-            class="{app.config['CSS']['button'][css]} {css_class}"
+            {btn_id}
+            class="{btn_class}"
             {f'onclick="{onclick}"' if onclick else ''}
             tabindex="0"
             role="button"

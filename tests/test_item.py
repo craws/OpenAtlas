@@ -84,7 +84,7 @@ class ArtifactTest(TestBaseCase):
         rv = c.get(url_for('insert', class_='artifact', origin_id=actor.id))
         assert b'Conan' in rv.data
 
-        rv = c.get(url_for('delete', id_=artifact_id), follow_redirects=True)
+        rv = c.post(url_for('delete', id_=artifact_id), follow_redirects=True)
         assert b'The entry has been deleted' in rv.data
 
         rv = c.get(url_for('user_view', id_=self.alice_id))

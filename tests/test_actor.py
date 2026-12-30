@@ -114,7 +114,7 @@ class ActorTests(TestBaseCase):
                 'description': 'AI'})
         assert rv.data.isdigit()
 
-        rv = c.get(
+        rv = c.post(
             url_for('link_delete', origin_id=actor_id, id_=666),
             follow_redirects=True)
         assert b'removed' in rv.data
