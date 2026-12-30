@@ -245,7 +245,7 @@ class ReferenceSystemTest(TestBaseCase):
             url_for('delete', id_=system_id), follow_redirects=True)
         assert b'403 - Forbidden' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'reference_system_remove_class',
                 system_id=system_id,
@@ -289,7 +289,7 @@ class ReferenceSystemTest(TestBaseCase):
         rv = c.post(url_for('delete', id_=geonames.id))
         assert b'403 - Forbidden' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for(
                 'reference_system_remove_class',
                 system_id=wikidata.id,

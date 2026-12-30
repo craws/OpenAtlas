@@ -49,7 +49,7 @@ class HierarchyTest(TestBaseCase):
         rv = c.get(url_for('insert', class_='person'))
         assert b'Sex *' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('required_remove', id_=sex.id),
             follow_redirects=True)
         assert b'Changes have been saved' in rv.data
@@ -72,7 +72,7 @@ class HierarchyTest(TestBaseCase):
         rv = c.get(url_for('hierarchy_update', id_=sex.id))
         assert b'checked class="" id="multiple"' not in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('remove_class', id_=hierarchy.id, name='source'),
             follow_redirects=True)
         assert b'Changes have been saved' in rv.data

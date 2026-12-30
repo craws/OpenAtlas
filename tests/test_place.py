@@ -355,7 +355,9 @@ class PlaceTest(TestBaseCase):
         rv = c.get(url_for('carbon', id_=strati_id))
         assert b'VERA' in rv.data
 
-        rv = c.post(url_for('sex_delete', id_=strati_id), follow_redirects=True)
+        rv = c.post(
+            url_for('sex_delete', id_=strati_id),
+            follow_redirects=True)
         assert b'Tools' in rv.data
 
         rv = c.get(url_for('view', id_=feat_id))

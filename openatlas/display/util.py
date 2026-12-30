@@ -14,6 +14,7 @@ from flask_babel import LazyString, gettext as _
 from flask_login import current_user
 from flask_wtf.csrf import generate_csrf
 from jinja2 import pass_context
+from markupsafe import escape
 from werkzeug.exceptions import abort
 from werkzeug.utils import redirect
 from werkzeug.wrappers import Response
@@ -39,7 +40,9 @@ def remove_link(
         tab: Optional[str] = '') -> str:
     if not is_authorized('contributor'):
         return ''
-    confirm = _('Remove %(name)s?', name=name.replace("'", ''))
+    confirm = _(
+        'Remove %(name)s?',
+        name=name.replace("'", '').replace('\\', ''))
     url = url_for('link_delete', id_=link_.id, origin_id=origin.id)
     return link(
         _('remove'),
@@ -325,7 +328,8 @@ def profile_image(
             html += button_bar([
                 button(
                     _('enable IIIF view'),
-                    url_for('make_iiif_available', id_=file_id))])
+                    url_for('make_iiif_available', id_=file_id),
+                    post=True)])
     return html
 
 
@@ -456,9 +460,10 @@ def post_form(
         url: str,
         inner_html: str,
         js: Optional[str] = None) -> str:
-    onsubmit = f' onsubmit="{js}"' if js else ''
+    onsubmit = f' onsubmit="{escape(js)}"' if js else ''
     return (
-        f'<form method="post" action="{url}" class="d-inline"{onsubmit}>'
+        f'<form method="post" action="{escape(url)}" '
+        f'class="d-inline"{onsubmit}>'
         f'<input type="hidden" name="csrf_token" '
         f'value="{generate_csrf()}">'
         f'{inner_html}</form>')
@@ -563,11 +568,12 @@ def button(
     if icon_name:
         icon_ = f'<i class="fas {icon_name} ms-2"></i>'
     btn_id = f' id="{id_}"' if id_ else ''
-    btn_class = f"{app.config['CSS']['button'][css]} {css_class}"
+    btn_class = f"{app.config['CSS']['button'][css]} {css_class}".strip()
     if post and url:
+        tooltip_attr = f' {tooltip_}' if tooltip_ else ''
         btn = (
-            f'<button type="submit"{btn_id} class="{btn_class}" '
-            f'{tooltip_}>{uc_first(label)}{icon_}</button>')
+            f'<button type="submit"{btn_id} class="{btn_class}"'
+            f'{tooltip_attr}>{uc_first(label)}{icon_}</button>')
         return post_form(url, btn, onclick)
     return f"""
         <{tag}

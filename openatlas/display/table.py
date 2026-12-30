@@ -354,5 +354,6 @@ def profile_image_table_link(entity: Entity, file: Entity) -> str:
             and file.get_file_ext().lower() in g.display_file_ext:
         return link(
             _('set'),
-            url_for('set_profile_image', id_=file.id, origin_id=entity.id))
+            url_for('set_profile_image', id_=file.id, origin_id=entity.id),
+            post=True)
     return ''

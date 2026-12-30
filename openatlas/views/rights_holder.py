@@ -55,7 +55,8 @@ def rights_holder_view(id_: int) -> str | Response:
                 onclick=f"return confirm('{
                     uc_first(_(
                         'delete %(name)s?',
-                        name=rights_holder.name.replace("'", "")))}?')",
+                        name=rights_holder.name.replace("'", '').replace(
+                            '\\', '')))}?')",
                 post=True))
     content = \
         f'<h1>{rights_holder.name}</h1>' + \

@@ -26,7 +26,7 @@
   <div class="row g-1 d-flex align-items-center mt-3">
     <h1 class="mb-1">{{ _('image processing')|uc_first }}</h1>
     <div class="col-auto">{{ 'admin/file'|manual|safe }}</div>
-    <div class="col-auto">{{ _('create resized images')|button(url_for('resize_images'))|safe }}</div>
+    <div class="col-auto">{{ _('create resized images')|button(url_for('resize_images'), post=True)|safe }}</div>
     <div class="col-auto">{{ _('delete orphaned resized images')|button(url_for('delete_orphaned_resized_images'), post=True)|safe }}</div>
   </div>
 {% endif %}

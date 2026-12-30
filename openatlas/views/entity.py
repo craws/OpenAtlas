@@ -61,7 +61,9 @@ def view(id_: int) -> str | Response:
         crumbs=hierarchy_crumbs(entity) + [entity.name])
 
 
-@app.route('/reference_system/remove_class/<int:system_id>/<name>')
+@app.route(
+    '/reference_system/remove_class/<int:system_id>/<name>',
+    methods=['POST'])
 @required_group('manager')
 def reference_system_remove_class(system_id: int, name: str) -> Response:
     system = g.reference_systems[system_id]

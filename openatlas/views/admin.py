@@ -101,7 +101,8 @@ def admin_index() -> str:
                 button(_('edit'), url_for('settings', category='iiif')),
                 button(
                     f'{_('convert all files')} ({count_files_to_convert()})',
-                    url_for('convert_iiif_files')),
+                    url_for('convert_iiif_files'),
+                    post=True),
                 button(
                     f'{_('delete all IIIF files')} '
                     f'({count_files_to_delete()})',
@@ -224,7 +225,8 @@ def get_rights_holder_table() -> Table:
                     url_for('rights_holder_delete', id_=holder.id),
                     js=f"return confirm('{uc_first(
                         _('delete %(name)s?',
-                          name=holder.name.replace("'", "")))}?')",
+                          name=holder.name.replace("'", '').replace(
+                              '\\', '')))}?')",
                     post=True))
         table.rows.append(row)
     return table
@@ -438,7 +440,7 @@ def newsletter() -> str | Response:
             _('newsletter')])
 
 
-@app.route('/resize_images')
+@app.route('/resize_images', methods=['POST'])
 @required_group('admin')
 def resize_images() -> Response:
     create_resized_images()

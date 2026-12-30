@@ -49,14 +49,14 @@ def display_custom_logo(ext: str) -> Any:
     return custom_logo
 
 
-@app.route('/set_profile_image/<int:id_>/<int:origin_id>')
+@app.route('/set_profile_image/<int:id_>/<int:origin_id>', methods=['POST'])
 @required_group('contributor')
 def set_profile_image(id_: int, origin_id: int) -> Response:
     Entity.set_profile_image(id_, origin_id)
     return redirect(f'{url_for('view', id_=origin_id)}#tab-file')
 
 
-@app.route('/file/convert_iiif/<int:id_>')
+@app.route('/file/convert_iiif/<int:id_>', methods=['POST'])
 @required_group('contributor')
 def make_iiif_available(id_: int) -> Response:
     if convert_image_to_iiif(id_):
@@ -89,7 +89,7 @@ def get_manifest_url(id_: int) -> str:
         _external=True)
 
 
-@app.route('/convert_iiif_files')
+@app.route('/convert_iiif_files', methods=['POST'])
 @required_group('admin')
 def convert_iiif_files() -> Response:
     convert()

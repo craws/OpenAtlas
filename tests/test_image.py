@@ -56,7 +56,7 @@ class ImageTest(TestBaseCase):
             app.preprocess_request()
             files = Entity.get_by_class('file')
 
-        rv = c.get(
+        rv = c.post(
             url_for('set_profile_image', id_=files[0].id, origin_id=place.id),
             follow_redirects=True)
         assert b'Remove' in rv.data
@@ -129,7 +129,7 @@ class ImageTest(TestBaseCase):
         assert b'Test_File' in rv.data
 
         app.config['IMAGE_SIZE']['tmp'] = '1'
-        rv = c.get(url_for('resize_images'), follow_redirects=True)
+        rv = c.post(url_for('resize_images'), follow_redirects=True)
         assert b'Images were created' in rv.data
 
         rv = c.post(

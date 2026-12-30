@@ -42,7 +42,8 @@ def note_view(id_: int) -> str:
         buttons += [
             button(
                 _('set private'),
-                url_for('note_set_private', id_=note['id']))]
+                url_for('note_set_private', id_=note['id']),
+                post=True)]
     return render_template(
         'tabs.html',
         tabs={
@@ -54,7 +55,7 @@ def note_view(id_: int) -> str:
         crumbs=[link(entity, index=True), link(entity), _('note')])
 
 
-@app.route('/note/private/<int:id_>')
+@app.route('/note/private/<int:id_>', methods=['POST'])
 @required_group('contributor')
 def note_set_private(id_: int) -> str | Response:
     if not is_authorized('manager'):

@@ -9,7 +9,7 @@ from wtforms.validators import InputRequired
 from openatlas import app
 from openatlas.display.tab import Tab
 from openatlas.display.util import (
-    button, display_info, link, remove_link, required_group)
+    button, display_info, link, required_group)
 from openatlas.display.util2 import is_authorized, manual, uc_first
 from openatlas.forms.display import display_form
 from openatlas.forms.field import SubmitField
@@ -183,8 +183,13 @@ def carbon(id_: int) -> str | Response:
         buttons.append(
             button(_('edit'), url_for('carbon_update', id_=entity.id)))
         if link_ := get_carbon_link(entity):
+            confirm = _('Remove %(name)s?', name=_('radiocarbon dating'))
             buttons.append(
-                button(remove_link(_('radiocarbon dating'), link_, entity)))
+                button(
+                    _('remove'),
+                    url_for('link_delete', id_=link_.id, origin_id=entity.id),
+                    onclick=f"return confirm('{confirm}')",
+                    post=True))
     return render_template(
         'tabs.html',
         entity=entity,

@@ -61,7 +61,7 @@ class ActorTests(TestBaseCase):
             follow_redirects=True)
         assert b'Entities were updated' in rv.data
 
-        rv = c.get(url_for('remove_class', id_=sex.id, name='person'))
+        rv = c.post(url_for('remove_class', id_=sex.id, name='person'))
         assert b'403' in rv.data
 
         rv = c.post(

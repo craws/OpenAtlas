@@ -70,7 +70,9 @@ def get_locale() -> str:
     if 'language' in session:
         return str(session['language'])
     best_match = request.accept_languages.best_match(app.config['LANGUAGES'])
-    return best_match or g.settings['default_language']
+    default = ( # Needed for CSRF invalidation, otherwise 500 error
+        g.settings['default_language'] if hasattr(g, 'settings') else 'en')
+    return best_match or default
 
 
 babel = Babel(app, locale_selector=get_locale)

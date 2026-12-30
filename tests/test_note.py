@@ -47,7 +47,7 @@ class NoteTest(TestBaseCase):
         rv = c.get(url_for('note_view', id_=note_id))
         assert b'Set private' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('note_set_private', id_=note_id),
             follow_redirects=True)
         assert b'Note updated' in rv.data
@@ -63,7 +63,7 @@ class NoteTest(TestBaseCase):
         c.post(
             url_for('login'),
             data={'username': 'Editor', 'password': 'test'})
-        rv = c.get(url_for('note_set_private', id_=note_id))
+        rv = c.post(url_for('note_set_private', id_=note_id))
         assert b'403 - Forbidden' in rv.data
 
         rv = c.get(url_for('note_update', id_=note_id))

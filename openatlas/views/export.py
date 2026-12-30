@@ -52,7 +52,7 @@ def delete_export(view: str, filename: str) -> Response:
     return redirect(f'{url_for('export_'+view)}#tab-export')
 
 
-@app.route('/export/execute/<format_>')
+@app.route('/export/execute/<format_>', methods=['POST'])
 @required_group('manager')
 def export_execute(format_: str) -> Response:
     if os.access(app.config['SQL_PATH'], os.W_OK):
@@ -79,10 +79,12 @@ def export_sql() -> str:
                     manual('admin/export'),
                     button(
                         _('export SQL'),
-                        url_for('export_execute', format_='sql')),
+                        url_for('export_execute', format_='sql'),
+                        post=True),
                     button(
                         _('export database dump'),
-                        url_for('export_execute', format_='dump'))])},
+                        url_for('export_execute', format_='dump'),
+                        post=True)])},
         title=_('export SQL'),
         crumbs=[
             [_('admin'), f'{url_for('admin_index')}#tab-data'],
@@ -128,7 +130,10 @@ def export_arche() -> str:
                 content=build_export_table('arche').display(),
                 buttons=[
                     manual('admin/export'),
-                    button(f'{_('export')} ARCHE', url_for('arche_execute'))
+                    button(
+                        f'{_('export')} ARCHE',
+                        url_for('arche_execute'),
+                        post=True)
                     if is_authorized('admin') else ''])},
         title=f'{_('export')} ARCHE',
         crumbs=[
@@ -136,7 +141,7 @@ def export_arche() -> str:
             f'{_('export')} ARCHE'])
 
 
-@app.route('/export/arche/execute')
+@app.route('/export/arche/execute', methods=['POST'])
 @required_group('admin')
 def arche_execute() -> Response:
     if os.access(app.config['ARCHE_PATH'], os.W_OK):
@@ -161,14 +166,17 @@ def export_rdf() -> str:
                 content=build_export_table('rdf').display(),
                 buttons=[
                     manual('admin/export'),
-                    button(f'{_('export')} RDF/NT', url_for('rdf_execute'))])},
+                    button(
+                        f'{_('export')} RDF/NT',
+                        url_for('rdf_execute'),
+                        post=True)])},
         title=f'{_('export')} RDF',
         crumbs=[
             [_('admin'), f'{url_for('admin_index')}#tab-data'],
             f'{_('export')} RDF'])
 
 
-@app.route('/export/rdf/execute')
+@app.route('/export/rdf/execute', methods=['POST'])
 @required_group('manager')
 def rdf_execute() -> Response:
     if os.access(app.config['RDF_PATH'], os.W_OK):
@@ -194,7 +202,9 @@ def build_export_table(view: str) -> Table:
                 _('download'),
                 url_for('download_export', view=view, filename=file.name))]
         if is_authorized('admin') and os.access(path, os.W_OK):
-            confirm = _('delete %(name)s?', name=file.name.replace("'", ''))
+            confirm = _(
+                'delete %(name)s?',
+                name=file.name.replace("'", '').replace('\\', ''))
             data.append(
                 link(
                     _('delete'),

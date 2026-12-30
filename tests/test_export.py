@@ -17,7 +17,7 @@ class ImportTest(ImportTestCase):
         assert b'Export SQL' in c.get(url_for('export_sql')).data
 
         date_ = current_date_for_filename()
-        rv: Any = c.get(
+        rv: Any = c.post(
             url_for('export_execute', format_='sql'),
             follow_redirects=True)
         assert b'Data was exported' in rv.data
@@ -29,7 +29,7 @@ class ImportTest(ImportTestCase):
                     filename=f'{date_}_export.sql.7z')) as rv:
             assert b'7z' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('export_execute', format_='dump'),
             follow_redirects=True)
         assert b'Data was exported' in rv.data
@@ -131,13 +131,13 @@ class ImportTest(ImportTestCase):
         shutil.copy(openatlas_logo_path, file_with_license_path)
         shutil.copy(logo_path / '422.jpg', file_not_public_path)
 
-        with c.get(url_for('arche_execute'), follow_redirects=True) as rv:
+        with c.post(url_for('arche_execute'), follow_redirects=True) as rv:
             assert b'Data was exported' in rv.data
 
         # Run ARCHE export again with typeIds and without GeoNames
         app.config['ARCHE_METADATA']['typeIds'] = [case_study.id]
         app.config['ARCHE_METADATA']['excludeReferenceSystems'] = ['GeoNames']
-        with c.get(url_for('arche_execute'), follow_redirects=True) as rv:
+        with c.post(url_for('arche_execute'), follow_redirects=True) as rv:
             assert b'Data was exported' in rv.data
 
         date_ = current_date_for_filename()
@@ -162,7 +162,7 @@ class ImportTest(ImportTestCase):
 
         assert b'Export RDF/NT' in c.get(url_for('export_rdf')).data
 
-        with c.get(url_for('rdf_execute'), follow_redirects=True) as rv_:
+        with c.post(url_for('rdf_execute'), follow_redirects=True) as rv_:
             assert b'Data was exported' in rv_.data
 
         with c.post(

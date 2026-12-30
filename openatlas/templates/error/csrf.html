@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'en') }}">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon-32x32.png', v=config.VERSION) }}" sizes="32x32">
+  <link rel="stylesheet" href="{{ url_for('static', filename='node_modules/bootstrap/dist/css/bootstrap.min.css', v=config.VERSION) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=config.VERSION) }}">
+  <title>400 - Bad Request</title>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><img src="/static/images/layout/logo.png" id="logo" alt="Logo"></a>
+  </div>
+</nav>
+<div class="container mt-4" style="text-align:center;">
+  <h1 class="error">400 - Bad Request</h1>
+  <p>{{ e.description or 'CSRF validation failed.' }}</p>
+  <p>
+    {{ _('Use the back button of your browser or click <a href="/">here</a> to go to the main page.')|safe }}
+  </p>
+  <p>
+    {{ _("Please let us know if you think it's a bug") }}:
+    <a href="{{ url_for('index_feedback') }}">{{ _('feedback')|uc_first }}</a>
+  </p>
+  <p>
+    <img src="/static/images/layout/400.jpg" alt="400 - Bad Request"><br>
+    From commons.wikimedia.org<br>
+    Oseberg ship excavation 1904. Photo Olaf Væring, Kulturhistorisk museum UiO Oslo, Norway. License CC BY-SA 4.0
+  </p>
+</div>
+</body>
+</html>

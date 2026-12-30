@@ -92,7 +92,7 @@
                             {{ _('yes') if type_.required else _('no') }}
                             {% if 'manager'|is_authorized %}
                               {% if type_.required %}
-                                (<a href="{{ url_for('required_remove', id_=type_.id) }}">{{ _('remove required') }}</a>)
+                                ({{ _('remove required')|link(url_for('required_remove', id_=type_.id), uc_first_=False, post=True)|safe }})
                               {% else %}
                                 (<a href="{{ url_for('required_risk', id_=type_.id) }}">{{ _('make required') }}</a>)
                               {% endif %}

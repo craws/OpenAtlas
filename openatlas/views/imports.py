@@ -182,7 +182,8 @@ def project_view(id_: int) -> str:
                 url_for('project_delete', id_=project.id),
                 onclick="return confirm('" +
                         _('delete %(name)s?',
-                          name=project.name.replace("'", "")) +
+                          name=project.name.replace("'", '').replace(
+                              '\\', '')) +
                         "')",
                 post=True)])
         content += '<p>' + uc_first(_('new import')) + ':</p>'

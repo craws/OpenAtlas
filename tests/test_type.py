@@ -117,7 +117,7 @@ class TypeTest(TestBaseCase):
         sex = get_hierarchy('Sex')
         sex_sub = g.types[sex.subs[0]]
 
-        rv = c.get(
+        rv = c.post(
             url_for('type_unset_selectable', id_=sex_sub.id),
             follow_redirects=True)
         assert b'Set selectable' in rv.data
@@ -128,7 +128,7 @@ class TypeTest(TestBaseCase):
         rv = c.get(url_for('index', group='type'))
         assert b'sex' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('type_set_selectable', id_=sex_sub.id),
             follow_redirects=True)
         assert b'Set unselectable' in rv.data

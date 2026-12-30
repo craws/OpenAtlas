@@ -4,7 +4,6 @@ from typing import Any
 from flask import g, render_template, url_for
 from flask_babel import gettext as _
 from flask_login import current_user
-from markupsafe import escape
 
 from config.model.class_groups import class_groups
 from openatlas import app
@@ -239,7 +238,8 @@ class Display:
                             url_for(
                                 'reference_system_remove_class',
                                 system_id=self.entity.id,
-                                name=name)))
+                                name=name),
+                            post=True))
                 case 'show_all_iiif':
                     buttons.append(
                         button(
@@ -346,19 +346,21 @@ class Display:
             self.buttons.append(
                 button(
                     _('set selectable'),
-                    url_for('type_set_selectable', id_=self.entity.id)))
+                    url_for('type_set_selectable', id_=self.entity.id),
+                    post=True))
         elif not self.entity.count and self.entity.category != 'value':
             self.buttons.append(
                 button(
                     _('set unselectable'),
-                    url_for('type_unset_selectable', id_=self.entity.id)))
+                    url_for('type_unset_selectable', id_=self.entity.id),
+                    post=True))
 
     def add_button_delete(self) -> None:
         if not deletion_possible(self.entity):
             return
         msg = uc_first(_(
             'delete %(name)s?',
-            name=escape(self.entity.name.replace('\'', ''))))
+            name=self.entity.name.replace("'", '').replace('\\', '')))
         self.buttons.append(
             button(
                 _('delete'),

@@ -92,7 +92,7 @@ class FileTest(TestBaseCase):
             follow_redirects=True)
         assert b'IIIF file deleted' in rv.data
 
-        rv = c.get(url_for('convert_iiif_files'), follow_redirects=True)
+        rv = c.post(url_for('convert_iiif_files'), follow_redirects=True)
         assert b'All image files are converted' in rv.data
 
         rv = c.post(url_for('delete_iiif_files'), follow_redirects=True)
@@ -166,7 +166,7 @@ class FileTest(TestBaseCase):
         rv = c.get(url_for('view', id_=iiif_id))
         assert b'Enable IIIF view' in rv.data
 
-        rv = c.get(
+        rv = c.post(
             url_for('make_iiif_available', id_=iiif_id),
             follow_redirects=True)
         assert b'IIIF converted' in rv.data

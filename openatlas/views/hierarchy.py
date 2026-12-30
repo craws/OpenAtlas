@@ -89,7 +89,8 @@ def hierarchy_update(id_: int) -> str | Response:
                 g.classes[name].label,
                 format_number(count) if count else link(
                     _('remove'),
-                    url_for('remove_class', id_=hierarchy.id, name=name))])
+                    url_for('remove_class', id_=hierarchy.id, name=name),
+                    post=True)])
     return render_template(
         'content.html',
         content=f'''
@@ -108,7 +109,7 @@ def hierarchy_update(id_: int) -> str | Response:
             _('edit')])
 
 
-@app.route('/hierarchy/remove_class/<int:id_>/<name>')
+@app.route('/hierarchy/remove_class/<int:id_>/<name>', methods=['POST'])
 @required_group('manager')
 def remove_class(id_: int, name: str) -> Response:
     if g.types[id_].get_count_by_class(name):
@@ -157,7 +158,7 @@ def required_add(id_: int) -> Response:
     return redirect(url_for('view', id_=id_))
 
 
-@app.route('/hierarchy/required_remove/<int:id_>')
+@app.route('/hierarchy/required_remove/<int:id_>', methods=['POST'])
 @required_group('manager')
 def required_remove(id_: int) -> Response:
     g.types[id_].unset_required()
