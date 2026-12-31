@@ -8,6 +8,22 @@ a {
   text-decoration: none;
 }
 
+.post-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--bs-link-color);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.post-link:hover {
+  color: var(--bs-link-hover-color);
+}
+
 /* Override Bootstrap reset.css to color links without href, e.g. at table select */
 a:not([href]):not([class]), a:not([href]):not([class]):hover {
   color: #0d6efd;

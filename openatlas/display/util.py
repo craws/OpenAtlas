@@ -490,9 +490,7 @@ def link(
             object_ = uc_first(object_)
         icon_ = f'<i class="ms-2 fas {icon}"></i>' if icon else ''
         if post and url:
-            btn_class = (
-                'btn btn-link p-0 border-0 align-baseline '
-                f'{(class_ or "").strip()}').strip()
+            btn_class = f'post-link {(class_ or "").strip()}'.strip()
             return post_form(
                 url,
                 f'<button type="submit" class="{btn_class}">'
