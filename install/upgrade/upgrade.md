@@ -28,6 +28,7 @@ their specific directories and execute:
 
 ### 9.6.0 to 9.7.0
 9.7.0.sql is needed and will be taken care of by the database upgrade script.
+
 New NPM packages are needed:
 
     cd openatlas/static
@@ -38,6 +39,7 @@ New NPM packages are needed:
 
 ### 9.4.0 to 9.5.0
 9.5.0.sql is needed but will be taken care of by the database upgrade script.
+
 New NPM packages and security updates are available:
 
     cd openatlas/static
@@ -74,7 +76,7 @@ One Python library is not needed by OpenAtlas anymore and may be removed:
 
     apt purge python3-fuzzywuzzy
 
-Node packages are updated. Please run following command in
+NPM packages are updated. Please run following command in
 **openatlas/static/**
 
     cd openatlas/static
@@ -104,7 +106,7 @@ the `production.py`.
 ### 9.0.0 to 9.1.0
 9.1.0.sql is needed but will be taken care of by the database upgrade script.
 
-Node packages are updated. Please run following command in
+NPM packages are updated. Please run following command in
 **openatlas/static/**
 
     cd openatlas/static
