@@ -106,7 +106,7 @@
              
   <section id="api-v1-beta">
 <h1>API v1 (Beta)<a class="headerlink" href="#api-v1-beta" title="Link to this heading"></a></h1>
-<p>This section provides a quick-reference index of all 33 endpoints available in
+<p>This section provides a quick-reference index of all 35 endpoints available in
 OpenAtlas API v1, organized by feature area.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -135,18 +135,22 @@ the <a class="reference internal" href="index.html"><span class="doc">interactiv
 <td><p>API root index with schema and documentation links.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/api/1/health</span></code></p></td>
+<td><p>Lightweight database health check (no authentication required).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/1/system/info</span></code></p></td>
 <td><p>Frontend configuration (map settings, IIIF status, language).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/1/system/count/entities</span></code></p></td>
 <td><p>Instance counts per class (optionally filtered by case study).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/1/system/classes</span></code></p></td>
 <td><p>System classes, CIDOC mapping, groups, and UI icons.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/api/1/system/crm-properties</span></code></p></td>
 <td><p>Active CIDOC CRM properties, domains, ranges, and i18n labels.</p></td>
 </tr>
@@ -510,6 +514,7 @@ codes:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code>: The requested entity, file, or endpoint does not exist.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">422</span> <span class="pre">Unprocessable</span> <span class="pre">Entity</span></code>: Validation failure on query or path parameters (e.g. invalid date, negative limit, or NUL character in search).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code>: Unexpected database or server error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">503</span> <span class="pre">Service</span> <span class="pre">Unavailable</span></code>: Database unavailable (returned by <code class="docutils literal notranslate"><span class="pre">/api/1/health</span></code>).</p></li>
 </ul>
 </section>
 </section>

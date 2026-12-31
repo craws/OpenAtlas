@@ -119,8 +119,8 @@ access in the application settings:</p>
 <li><p>Navigate to <strong>Admin</strong> -&gt; <strong>Settings</strong> -&gt; <strong>API</strong> (<a class="reference internal" href="../admin/api.html"><span class="doc">API</span></a>).</p></li>
 <li><p>Toggle <strong>Public</strong> to <em>On</em> or <em>Off</em>:</p>
 <ul class="simple">
-<li><p><strong>Public (Off)</strong>: The API requires authentication via Web Session, JWT
-Bearer Token, or an IP address on the whitelist.</p></li>
+<li><p><strong>Public (Off)</strong>: The API requires authentication via Web Session or JWT
+Bearer Token.</p></li>
 <li><p><strong>Public (On)</strong>: The API can be read publicly without credentials. Only
 files marked with an open license and set to publicly shareable will be
 accessible.</p></li>
@@ -159,11 +159,6 @@ Include the token in the <code class="docutils literal notranslate"><span class=
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Authorization: Bearer &lt;your-jwt-token&gt;
 </pre></div>
 </div>
-</section>
-<section id="ip-whitelist">
-<h3>3. IP Whitelist<a class="headerlink" href="#ip-whitelist" title="Link to this heading"></a></h3>
-<p>If an external server needs access from a static IP address, an administrator
-can add that IP to the <code class="docutils literal notranslate"><span class="pre">ALLOWED_IPS</span></code> list in <code class="docutils literal notranslate"><span class="pre">instance/production.py</span></code>.</p>
 </section>
 </section>
 <section id="cors-cross-origin-browser-access">
