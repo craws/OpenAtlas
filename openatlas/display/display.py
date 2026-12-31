@@ -358,17 +358,15 @@ class Display:
     def add_button_delete(self) -> None:
         if not deletion_possible(self.entity):
             return
-        msg = uc_first(_(
-            'delete %(name)s?',
-            name=self.entity.name.replace("'", '').replace('\\', '')))
+        msg = uc_first(_('delete %(name)s?', name=self.entity.name))
         self.buttons.append(
             button(
                 _('delete'),
                 url_for('delete', id_=self.entity.id),
-                onclick=f"return confirm('{msg}')",
                 icon_name='fa-trash',
                 variant='danger',
-                post=True))
+                post=True,
+                confirm=msg))
 
     def add_button_update(self) -> None:
         if not is_authorized(self.entity.class_.write_access) \

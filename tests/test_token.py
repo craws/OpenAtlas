@@ -118,9 +118,11 @@ class TokenTests(TestBaseCase):
             xss_html = link(
                 'remove',
                 '/delete/1',
-                js='return confirm(\'Remove Foo" onmouseover="alert(1)?\')',
-                post=True)
+                post=True,
+                confirm='Remove Foo" onmouseover="alert(1)?')
+            assert 'data-confirm=' in xss_html
             assert '&#34;' in xss_html
+            assert 'onsubmit=' not in xss_html
             assert 'onmouseover="alert(1)"' not in xss_html
 
         prev_csrf = app.config.get('WTF_CSRF_ENABLED', True)

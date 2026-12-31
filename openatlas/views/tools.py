@@ -91,8 +91,8 @@ def sex(id_: int) -> str | Response:
             buttons.append(button(
                 _('delete'),
                 url_for('sex_delete', id_=id_),
-                onclick=f"return confirm('{_('delete')}?')",
-                post=True))
+                post=True,
+                confirm=f"{_('delete')}?"))
     data = []
     for item in types:
         type_ = g.types[item['id']]
@@ -183,13 +183,14 @@ def carbon(id_: int) -> str | Response:
         buttons.append(
             button(_('edit'), url_for('carbon_update', id_=entity.id)))
         if link_ := get_carbon_link(entity):
-            confirm = _('Remove %(name)s?', name=_('radiocarbon dating'))
             buttons.append(
                 button(
                     _('remove'),
                     url_for('link_delete', id_=link_.id, origin_id=entity.id),
-                    onclick=f"return confirm('{confirm}')",
-                    post=True))
+                    post=True,
+                    confirm=_(
+                        'Remove %(name)s?',
+                        name=_('radiocarbon dating'))))
     return render_template(
         'tabs.html',
         entity=entity,

@@ -71,8 +71,8 @@ def annotation_image_insert(id_: int) -> str | Response:
                 delete = link(
                     _('delete'),
                     url_for('annotation_image_delete', id_=annotation.id),
-                    js=f"return confirm('{_('delete annotation')}?')",
-                    post=True)
+                    post=True,
+                    confirm=f"{_('delete annotation')}?")
             rows.append([
                 format_date(annotation.created),
                 annotation.text,

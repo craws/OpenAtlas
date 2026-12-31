@@ -180,12 +180,8 @@ def project_view(id_: int) -> str:
             button(
                 _('delete'),
                 url_for('project_delete', id_=project.id),
-                onclick="return confirm('" +
-                        _('delete %(name)s?',
-                          name=project.name.replace("'", '').replace(
-                              '\\', '')) +
-                        "')",
-                post=True)])
+                post=True,
+                confirm=_('delete %(name)s?', name=project.name))])
         content += '<p>' + uc_first(_('new import')) + ':</p>'
         buttons = []
         for class_ in \

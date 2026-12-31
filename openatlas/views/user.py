@@ -166,14 +166,12 @@ def user_view(id_: int) -> str:
                 button(_('edit'), url_for('user_update', id_=user.id)))
         if user.id != current_user.id and (
                 user.group != 'admin' or current_user.group == 'admin'):
-            name = user.username.replace('"', '').replace("'", '')
             buttons.append(
                 button(
                     _('delete'),
                     f'{url_for('user_delete', id_=user.id)}#tab-user',
-                    onclick=""
-                    f"return confirm('{_('delete %(name)s?', name=name)}')",
-                    post=True))
+                    post=True,
+                    confirm=_('delete %(name)s?', name=user.username)))
     return render_template(
         'tabs.html',
         tabs={

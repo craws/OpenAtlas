@@ -68,6 +68,12 @@ $(document).ready(function () {
     }
   });
 
+  $(document).on('submit', 'form[data-confirm]', function (e) {
+    if (!confirm($(this).attr('data-confirm'))) {
+      e.preventDefault();
+    }
+  });
+
   /* Show and hide function for reference systems */
   $("#reference-system-switcher").click(function () {
     $(".reference-system-switch").toggleClass('d-none');

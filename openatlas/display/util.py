@@ -40,14 +40,11 @@ def remove_link(
         tab: Optional[str] = '') -> str:
     if not is_authorized('contributor'):
         return ''
-    confirm = _(
-        'Remove %(name)s?',
-        name=name.replace("'", '').replace('\\', ''))
     url = url_for('link_delete', id_=link_.id, origin_id=origin.id)
     return link(
         _('remove'),
         f'{url}#tab-{tab.replace('_', '-')}' if tab else url,
-        js=f"return confirm('{confirm}')",
+        confirm=_('Remove %(name)s?', name=name),
         post=True)
 
 
@@ -459,11 +456,16 @@ def get_logo_url(_context: str, _unneeded_var: str) -> str:
 def post_form(
         url: str,
         inner_html: str,
-        js: Optional[str] = None) -> str:
-    onsubmit = f' onsubmit="{escape(js)}"' if js else ''
+        js: Optional[str] = None,
+        confirm: Optional[str] = None) -> str:
+    attrs = ''
+    if confirm:
+        attrs += f' data-confirm="{escape(confirm)}"'
+    if js:
+        attrs += f' onsubmit="{escape(js)}"'
     return (
         f'<form method="post" action="{escape(url)}" '
-        f'class="d-inline"{onsubmit}>'
+        f'class="d-inline"{attrs}>'
         f'<input type="hidden" name="csrf_token" '
         f'value="{generate_csrf()}">'
         f'{inner_html}</form>')
@@ -480,7 +482,8 @@ def link(
         icon: Optional[str] = None,
         index: bool = False,
         *,
-        post: bool = False) -> str:
+        post: bool = False,
+        confirm: Optional[str] = None) -> str:
     html = ''
     if isinstance(object_, (str, LazyString)):
         if uc_first_ and not str(object_).startswith('http'):
@@ -494,7 +497,8 @@ def link(
                 url,
                 f'<button type="submit" class="{btn_class}">'
                 f'{object_}{icon_}</button>',
-                js)
+                js,
+                confirm)
         js = f' onclick="{js}"' if js else ''
         ext = ' target="_blank" rel="noopener noreferrer"' if external else ''
         class_ = f' class="{class_.strip()}"' if class_ else ''
@@ -554,7 +558,8 @@ def button(
         icon_name: Optional[str] = None,
         css_class: Optional[str] = '',
         *,
-        post: bool = False) -> str:
+        post: bool = False,
+        confirm: Optional[str] = None) -> str:
     tag = 'a' if url else 'span'
     css = variant or ('secondary' if id_ in ['date-switcher'] else 'primary')
     if url and '/insert' in url and label != _('link'):
@@ -574,7 +579,7 @@ def button(
         btn = (
             f'<button type="submit"{btn_id} class="{btn_class}"'
             f'{tooltip_attr}>{uc_first(label)}{icon_}</button>')
-        return post_form(url, btn, onclick)
+        return post_form(url, btn, onclick, confirm)
     return f"""
         <{tag}
             {f'href="{url}"' if url else ''}

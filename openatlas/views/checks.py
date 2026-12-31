@@ -347,8 +347,8 @@ def check_files(arche: str | None = None) -> str:
             button(
                 _('delete all files'),
                 url_for('file_delete', name='all'),
-                onclick=f"return confirm('{text}')",
-                post=True))
+                post=True,
+                confirm=text))
     return render_template(
         'tabs.html',
         tabs=tabs,
@@ -375,9 +375,6 @@ def get_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
                 and os.path.isfile(file) \
                 and file.stem.isdigit() \
                 and int(file.stem) not in entity_file_ids:
-            confirm = _(
-            'delete %(name)s?',
-            name=file.name.replace("'", '').replace('\\', ''))
             rows.append([
                 file.stem,
                 convert_size(file.stat().st_size),
@@ -387,8 +384,8 @@ def get_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
                 link(
                     _('delete'),
                     url_for('file_delete', name=file.name),
-                    js=f"return confirm('{confirm}')",
-                    post=True)
+                    post=True,
+                    confirm=_('delete %(name)s?', name=file.name))
                 if is_authorized('editor') else ''])
     return rows
 
@@ -396,9 +393,6 @@ def get_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
 def get_iiif_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
     rows = []
     for file in Path(g.settings['iiif_path']).iterdir():
-        confirm = _(
-            'delete %(name)s?',
-            name=file.name.replace("'", '').replace('\\', ''))
         if file.name != '.gitignore' \
                 and os.path.isfile(file) \
                 and file.stem.isdigit() \
@@ -411,8 +405,8 @@ def get_iiif_files_without_entity(entity_file_ids: list[int]) -> list[Any]:
                 link(
                     _('delete'),
                     url_for('file_iiif_delete', filename=file.name),
-                    js=f"return confirm('{confirm}')",
-                    post=True)
+                    post=True,
+                    confirm=_('delete %(name)s?', name=file.name))
                 if is_authorized('editor') else ''])
     return rows
 
@@ -433,24 +427,24 @@ def get_orphaned_image_annotations() -> list[Any]:
                     'annotation_image_relink',
                     origin_id=file.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('relink entity')}?')",
-                post=True),
+                post=True,
+                confirm=f"{_('relink entity')}?"),
             link(
                 _('remove entity'),
                 url_for(
                     'annotation_image_remove_entity',
                     annotation_id=annotation.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('remove entity')}?')",
-                post=True),
+                post=True,
+                confirm=f"{_('remove entity')}?"),
             link(
                 _('delete annotation'),
                 url_for(
                     'annotation_image_delete',
                     id_=annotation.id,
                     origin='orphan'),
-                js=f"return confirm('{_('delete annotation')}?')",
-                post=True)])
+                post=True,
+                confirm=f"{_('delete annotation')}?")])
     return rows
 
 
@@ -470,19 +464,19 @@ def get_orphaned_text_annotations() -> list[Any]:
                     'annotation_text_relink',
                     origin_id=annotation.source_root or source.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('relink entity')}?')",
-                post=True),
+                post=True,
+                confirm=f"{_('relink entity')}?"),
             link(
                 _('remove entity'),
                 url_for(
                     'annotation_text_remove_entity',
                     annotation_id=annotation.id,
                     entity_id=entity.id),
-                js=f"return confirm('{_('remove entity')}?')",
-                post=True),
+                post=True,
+                confirm=f"{_('remove entity')}?"),
             link(
                 _('delete annotation'),
                 url_for('annotation_text_delete', id_=source.id),
-                js=f"return confirm('{_('delete annotation')}?')",
-                post=True)])
+                post=True,
+                confirm=f"{_('delete annotation')}?")])
     return rows

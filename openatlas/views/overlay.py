@@ -142,8 +142,8 @@ def overlay_update(place_id: int, overlay_id: int) -> str | Response:
             button(
                 _('remove'),
                 url_for('overlay_remove', id_=overlay.id, place_id=place.id),
-                onclick=f"return confirm('{_('remove')}?');",
-                post=True)],
+                post=True,
+                confirm=f"{_('remove')}?")],
         crumbs=[
             link(place, index=True),
             place,

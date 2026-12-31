@@ -223,11 +223,10 @@ def get_rights_holder_table() -> Table:
                 link(
                     _('delete'),
                     url_for('rights_holder_delete', id_=holder.id),
-                    js=f"return confirm('{uc_first(
-                        _('delete %(name)s?',
-                          name=holder.name.replace("'", '').replace(
-                              '\\', '')))}?')",
-                    post=True))
+                    post=True,
+                    confirm=uc_first(_(
+                        'delete %(name)s?',
+                        name=holder.name))))
         table.rows.append(row)
     return table
 
@@ -360,8 +359,8 @@ def log() -> str:
         button(
             _('delete all logs'),
             url_for('log_delete'),
-            onclick=f"return confirm('{_('delete all logs')}?')",
-            post=True)]
+            post=True,
+            confirm=f"{_('delete all logs')}?")]
     return render_template(
         'tabs.html',
         tabs={'log': Tab('log', form=form, table=table, buttons=buttons)},

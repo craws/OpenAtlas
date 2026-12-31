@@ -72,8 +72,8 @@
                               {% else %}
                                 {{ _('delete')|button(
                                   url_for('hierarchy_delete', id_=type_.id),
-                                  onclick="return confirm('" + _('delete')|uc_first + " " + type_.name.replace("'", '').replace('"', '') + "?');",
-                                  post=True)|safe }}
+                                  post=True,
+                                  confirm=_('delete')|uc_first + ' ' + type_.name + '?')|safe }}
                               {% endif %}
                             </div>
                           {% endif %}

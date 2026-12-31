@@ -202,14 +202,11 @@ def build_export_table(view: str) -> Table:
                 _('download'),
                 url_for('download_export', view=view, filename=file.name))]
         if is_authorized('admin') and os.access(path, os.W_OK):
-            confirm = _(
-                'delete %(name)s?',
-                name=file.name.replace("'", '').replace('\\', ''))
             data.append(
                 link(
                     _('delete'),
                     url_for('delete_export', view=view, filename=file.name),
-                    js=f"return confirm('{confirm}')",
-                    post=True))
+                    post=True,
+                    confirm=_('delete %(name)s?', name=file.name)))
         table.rows.append(data)
     return table

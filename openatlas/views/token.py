@@ -65,26 +65,26 @@ def api_token(user_id: int = 0) -> str | Response:
         button(
             _('revoke all tokens'),
             url_for('revoke_all_tokens'),
-            onclick=f"return confirm('{_('revoke all tokens')}?')",
-            post=True))
+            post=True,
+            confirm=f"{_('revoke all tokens')}?"))
     tabs['token'].buttons.append(
         button(
             _('authorize all tokens'),
             url_for('authorize_all_tokens'),
-            onclick=f"return confirm('{_('authorize all tokens')}?')",
-            post=True))
+            post=True,
+            confirm=f"{_('authorize all tokens')}?"))
     tabs['token'].buttons.append(
         button(
             _('delete revoked tokens'),
             url_for('delete_revoked_tokens'),
-            onclick=f"return confirm('{_('delete all revoked tokens')}?')",
-            post=True))
+            post=True,
+            confirm=f"{_('delete all revoked tokens')}?"))
     tabs['token'].buttons.append(
         button(
             _('delete invalid tokens'),
             url_for('delete_invalid_tokens'),
-            onclick=f"return confirm('{_('delete all invalid tokens')}?')",
-            post=True))
+            post=True,
+            confirm=f"{_('delete all invalid tokens')}?"))
     token_table = Table([
         _('valid'),
         _('name'),
@@ -98,8 +98,8 @@ def api_token(user_id: int = 0) -> str | Response:
         delete_link = link(
             _('delete'),
             url_for('delete_token', id_=token['id']),
-            js=f"return confirm('{_('delete')}?')",
-            post=True)
+            post=True,
+            confirm=f"{_('delete')}?")
         revoke_link = link(
             _('revoke'),
             url_for('revoke_token', id_=token['id']),
