@@ -15,6 +15,7 @@ def index_changelog() -> str:
 
 
 versions = {
+    '9.8.0': ['TBA', {}],
     '9.7.0': ['2027-01-01', {
         'feature': {
             '2907': 'Improved reference system views',
